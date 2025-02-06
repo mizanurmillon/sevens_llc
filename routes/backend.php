@@ -2,8 +2,14 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Web\Backend\BlogController;
+use App\Http\Controllers\Web\Backend\ProductController;
+use App\Http\Controllers\Web\Backend\CategoryController;
 use App\Http\Controllers\Web\Backend\DashboardController;
 use App\Http\Controllers\Web\Backend\BlogCategoryController;
+use App\Http\Controllers\Web\Backend\CmsHeroSectionController;
+use App\Http\Controllers\Web\Backend\CmsWorkSectionController;
+use App\Http\Controllers\Web\Backend\OurProcessController;
+use App\Http\Controllers\Web\Backend\WhyChooseController;
 
 Route::get('/dashboard', [DashboardController::class, 'index'])->name('admin.dashboard');
 
@@ -22,6 +28,63 @@ Route::controller(BlogController::class)->group(function () {
     Route::post('/blog/store','store')->name('admin.blogs.store');
     Route::get('/blog/edit/{id}','edit')->name('admin.blogs.edit');
     Route::post('/blog/update/{id}','update')->name('admin.blogs.update');
-    Route::delete('/blog/delete/{id}','delete')->name('admin.blogs.delete');
-    Route::post('/blog/status','status')->name('admin.blogs.status');
+    Route::delete('/blog/delete/{id}','destroy')->name('admin.blogs.delete');
+    Route::post('/blog/status/{id}','status')->name('admin.blogs.status');
+});
+
+Route::controller(CategoryController::class)->group(function () {
+    Route::get('/category', 'index')->name('admin.categories.index');
+    Route::post('/category/store', 'store')->name('admin.categories.store');
+    Route::get('/category/edit/{id}', 'edit')->name('admin.categories.edit');
+    Route::post('/category/update', 'update')->name('admin.categories.update');
+    Route::delete('/category/destroy/{id}', 'destroy')->name('admin.categories.destroy');
+    Route::post('/category/status/{id}', 'status')->name('admin.categories.status');
+});
+
+Route::controller(ProductController::class)->group(function () {
+    Route::get('/product', 'index')->name('admin.products.index');
+    Route::get('/product/create', 'create')->name('admin.products.create');
+    Route::post('/product/store', 'store')->name('admin.products.store');
+    Route::get('/product/edit/{id}', 'edit')->name('admin.products.edit');
+    Route::post('/product/update/{id}', 'update')->name('admin.products.update');
+    Route::delete('/product/destroy/{id}', 'destroy')->name('admin.products.destroy');
+    Route::post('/product/status/{id}', 'status')->name('admin.products.status');
+});
+
+//CMS
+Route::controller(CmsHeroSectionController::class)->group(function () {
+    Route::get('/cms-hero-section', 'index')->name('admin.cms.hero_section.index'); 
+    Route::post('/cms-hero-section/update', 'update')->name('admin.cms.hero_section.update');
+
+    //why choose us
+    Route::get('/cms-why-choose-us', 'whyChooseUs')->name('admin.cms.why_choose_us.index'); 
+    Route::post('/cms-why-choose-us/update', 'whyChooseUsUpdate')->name('admin.cms.why_choose_us.update');
+});
+
+Route::controller(CmsWorkSectionController::class)->group(function () {
+    Route::get('/cms-work-section', 'index')->name('admin.cms.how_it_works.index'); 
+    Route::post('/cms-work-step-1/update', 'step1')->name('admin.cms.work_step_1.update');
+    Route::post('/cms-work-step-2/update', 'step2')->name('admin.cms.work_step_2.update');
+    Route::post('/cms-work-step-3/update', 'step3')->name('admin.cms.work_step_3.update');
+    Route::post('/cms-work-step-4/update', 'step4')->name('admin.cms.work_step_4.update');
+});
+
+// why choose items 
+Route::controller(WhyChooseController::class)->group(function () {
+   Route::get('/cms-why-choose-items', 'index')->name('admin.cms.why_choose_items.index'); 
+   Route::get('/cms-why-choose-items/create', 'create')->name('admin.cms.why_choose_items.create');
+   Route::post('/cms-why-choose-items/store', 'store')->name('admin.cms.why_choose_items.store');
+   Route::get('/cms-why-choose-items/edit/{id}', 'edit')->name('admin.cms.why_choose_items.edit');
+   Route::post('/cms-why-choose-items/update/{id}', 'update')->name('admin.cms.why_choose_items.update');
+   Route::delete('/cms-why-choose-items/destroy/{id}', 'destroy')->name('admin.cms.why_choose_items.destroy');
+   Route::post('/cms-why-choose-items/status/{id}', 'status')->name('admin.cms.why_choose_items.status');
+});
+
+//our process
+Route::controller(OurProcessController::class)->group(function () {
+   Route::get('/cms-our-process', 'index')->name('admin.cms.our_process.index');
+   Route::post('/cms-process-1/update', 'process1')->name('admin.cms.process_1.update');
+   Route::post('/cms-process-2/update', 'process2')->name('admin.cms.process_2.update');
+   Route::post('/cms-process-3/update', 'process3')->name('admin.cms.process_3.update');
+   Route::post('/cms-process-finel/update', 'processFinal')->name('admin.cms.process_final.update');
 });

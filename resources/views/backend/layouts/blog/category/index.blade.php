@@ -357,9 +357,6 @@
                         toastr.error('Something went wrong. Try again later.');
                     }
                 },
-                error: function(error) {
-                    toastr.error(error.responseJSON.message);
-                }
             });
         });
 

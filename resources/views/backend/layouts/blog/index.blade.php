@@ -185,7 +185,7 @@
         function statusChange(id) {
             let url = "{{ route('admin.blogs.status', ':id') }}";
             $.ajax({
-                type: "GET",
+                type: "POST",
                 url: url.replace(':id', id),
                 success: function(resp) {
                     console.log(resp);

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Web\Backend;
 
 use App\Models\Blog;
+use Illuminate\Support\Str;
 use App\Models\BlogCategory;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
@@ -22,7 +23,7 @@ class BlogController extends Controller
                 ->addIndexColumn()
                 ->addColumn('description', function ($data) {
                     $description       = $data->description;
-                    $short_description = strlen($description) > 100 ? substr($description, 0, 100) . '...' : $description;
+                    $short_description = strlen($description) > 80 ? substr($description, 0, 80) . '...' : $description;
                     return '<p>' . $short_description . '</p>';
                 })
                 ->addColumn('image', function ($data) {
@@ -64,5 +65,120 @@ class BlogController extends Controller
     {
         $categories = BlogCategory::where('status', 'active')->get();
         return view('backend.layouts.blog.create', compact('categories'));
+    }
+
+    public function store(Request $request)
+    {
+        $request->validate([
+            'title' => 'required',
+            'description' => 'required',
+            'image' => 'required|image|mimes:jpeg,png,jpg,gif|max:3080',
+            'blog_category_id' => 'required',
+        ]);
+
+        if ($request->hasFile('image')) {
+            $image = $request->file('image');
+            $imageName = uploadImage($image, 'blogs');
+        }
+        
+        try{
+            $data = new Blog();
+            $data->user_id = auth()->user()->id;
+            $data->title = $request->title;
+            $data->slug = Str::slug($request->title);
+            $data->description = $request->description;
+            $data->image = $imageName;
+            $data->blog_category_id = $request->blog_category_id;
+            $data->save();
+        }catch(\Exception $e){
+            return redirect()->back()->with('t-error', $e->getMessage());
+        }
+        return redirect()->route('admin.blogs.index')->with('t-success', 'Blog created successfully');
+    }
+
+    public function edit($id)
+    {
+        $data = Blog::find($id);
+        $categories = BlogCategory::where('status', 'active')->get();
+        return view('backend.layouts.blog.edit', compact('data', 'categories'));
+    }
+
+    public function update(Request $request, $id)
+    {
+        $request->validate([
+            'title' => 'required|string|max:255',
+            'description' => 'nullable|string',
+            'blog_category_id' => 'required',
+            'image' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:3080',
+        ]);
+
+        $data = Blog::find($id);
+
+        if ($request->hasFile('image')) {
+
+            if($data->image){
+                $previousImagePath = public_path($data->image);
+                if (file_exists($previousImagePath)) {
+                    unlink($previousImagePath);
+                }
+            }
+
+            $image = $request->file('image');
+            $imageName = uploadImage($image, 'blogs');
+
+        }else{
+
+            $imageName = $data->image;
+
+        }
+
+        $data->title = $request->title;
+        $data->slug = Str::slug($request->title);
+        $data->description = $request->description;
+        $data->blog_category_id = $request->blog_category_id;
+        $data->image = $imageName;
+        $data->save();
+
+        return redirect()->route('admin.blogs.index')->with('t-success', 'Blog updated successfully');
+    }
+
+    public function destroy($id)
+    {
+        $data = Blog::find($id);
+        if($data->image){
+            $previousImagePath = public_path($data->image);
+            if (file_exists($previousImagePath)) {
+                unlink($previousImagePath);
+            }
+        }
+        $data->delete();
+        return response()->json([
+            'success' => true,
+            'message' => 'Blog deleted successfully!'
+        ]);
+    }
+
+    public function status($id)
+    {
+        $data = Blog::findOrFail($id);
+        if ($data->status == 'active') {
+            $data->status = 'inactive';
+            $data->save();
+
+            return response()->json([
+                'success' => false,
+                'message' => 'Unpublished Successfully.',
+                'data'    => $data,
+            ]);
+        } else {
+            $data->status = 'active';
+            $data->save();
+
+            return response()->json([
+                'success' => true,
+                'message' => 'Published Successfully.',
+                'data'    => $data,
+            ]);
+        }
     }
 }

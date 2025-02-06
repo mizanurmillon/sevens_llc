@@ -1,6 +1,6 @@
 @extends('backend.app')
 
-@section('title', 'Create Dynamic Page')
+@section('title', 'Blog Create')
 
 @section('content')
     <!--begin::Toolbar-->
@@ -37,7 +37,7 @@
             <div class="col-lg-12">
                 <div class="card-style mb-4">
                     <div class="card card-body">
-                        <form method="POST" action="{{ route('admin.blogs.store') }}">
+                        <form method="POST" action="{{ route('admin.blogs.store') }}" enctype="multipart/form-data">
                             @csrf
                             <div class="input-style-1 mt-4">
                                 <label for="title">Title:</label>
@@ -67,12 +67,12 @@
                             </div>
 
                             <div class="input-style-1 mt-4">
-                                <label for="page_content">Content:</label>
-                                <textarea placeholder="Type here..." id="page_content" name="page_content"
-                                    class="form-control @error('page_content') is-invalid @enderror">
-                                    {{ old('page_content') }}
+                                <label for="description">Description:</label>
+                                <textarea placeholder="Type here..." id="description" name="description"
+                                    class="form-control @error('description') is-invalid @enderror">
+                                    {{ old('description') }}
                                 </textarea>
-                                @error('page_content')
+                                @error('description')
                                     <span class="invalid-feedback" role="alert">
                                         <strong>{{ $message }}</strong>
                                     </span>
@@ -85,7 +85,7 @@
                                     class="form-control dropify @error('image') is-invalid @enderror" name="image"
                                     value="{{ old('image') }}" accept="image/*" data-default-file="{{ asset('backend/images/placeholder/image_placeholder.png') }}" />
                                 @error('image')
-                                    <span class="invalid-feedback" role="alert">
+                                    <span class="text-danger" role="alert">
                                         <strong>{{ $message }}</strong>
                                     </span>
                                 @enderror
@@ -93,7 +93,7 @@
 
                             <div class="col-12 mt-4">
                                 <button type="submit" class="btn btn-primary">Submit</button>
-                                <a href="{{ route('dynamic_page.index') }}" class="btn btn-danger me-2">Cancel</a>
+                                <a href="{{ route('admin.blogs.index') }}" class="btn btn-danger me-2">Cancel</a>
                             </div>
                         </form>
                     </div>
@@ -106,7 +106,7 @@
 @push('script')
     <script>
         ClassicEditor
-            .create(document.querySelector('#page_content'))
+            .create(document.querySelector('#description'))
             .catch(error => {
                 console.error(error);
             });
