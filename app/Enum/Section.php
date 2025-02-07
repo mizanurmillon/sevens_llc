@@ -2,7 +2,7 @@
 
 namespace App\Enum;
 
-enum Section : string
+enum Section: string
 {
     case HERO_SECTION = 'hero_section';
     case WHY_CHOOSE_US = 'why_choose_us';
@@ -19,6 +19,17 @@ enum Section : string
 
     case WHY_CHOOSE_ITEMS = 'WHY_CHOOSE_ITEMS';
 
+
+    case ABOUT_US = 'ABOUT_US';
+
+    case OUR_STORY = 'OUR_STORY';
+
+    case OUR_MISSION = 'OUR_MISSION';
+
+    case OUR_VISION = 'OUR_VISION';
+
+    case What_WE_Offer = 'What_WE_Offer';
+
     public static function getHome()
     {
         return [
@@ -28,6 +39,12 @@ enum Section : string
             self::WORKS_STEP_2->value => ['item' => 1, 'type' => 'first'],
             self::WORKS_STEP_3->value => ['item' => 1, 'type' => 'first'],
             self::WORKS_STEP_4->value => ['item' => 1, 'type' => 'first'],
+            self::ABOUT_US->value => ['item' => 1, 'type' => 'first'],
+            self::OUR_STORY->value => ['item' => 1, 'type' => 'first'],
+            self::OUR_MISSION->value => ['item' => 1, 'type' => 'first'],
+            self::OUR_VISION->value => ['item' => 1, 'type' => 'first'],
+
+            self::What_WE_Offer->value => ['item' => 1, 'type' => 'first'],
         ];
     }
 }

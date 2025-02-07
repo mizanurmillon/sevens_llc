@@ -113,7 +113,9 @@
                 </div>
 
                 <div data-kt-menu-trigger="click"
-                    class="menu-item {{ request()->routeIs(['admin.cms.hero_section.*', 'admin.cms.why_choose_us.*', 'admin.cms.how_it_works.*','admin.cms.why_choose_items.*','admin.cms.our_process.*']) ? 'active show' : '' }} menu-accordion">
+                    class="menu-item {{ request()->routeIs(['admin.cms.hero_section.*', 'admin.cms.about_section.*', 'admin.cms.our_story.*',
+                     'admin.cms.our_mission.*',  'admin.cms.what_we_offer.*','admin.cms.our_vision.*', 'admin.cms.why_choose_us.*', 'admin.cms.how_it_works.*',
+                      'admin.cms.why_choose_items.*', 'admin.cms.our_process.*']) ? 'active show' : '' }} menu-accordion">
                     <span class="menu-link">
                         <span class="menu-icon">
                             <i class="fa-regular fa-file fs-2"></i>
@@ -131,6 +133,57 @@
                                 <span class="menu-title">Hero Section</span>
                             </a>
                         </div>
+
+                        <div class="menu-item">
+                            <a href="{{ route('admin.cms.about_section.index') }}"
+                                class="menu-link {{ request()->routeIs(['admin.cms.about_section.*']) ? 'active show' : '' }}">
+                                <span class="menu-bullet">
+                                    <span class="bullet bullet-dot"></span>
+                                </span>
+                                <span class="menu-title">About Us</span>
+                            </a>
+                        </div>
+
+                        <div class="menu-item">
+                            <a href="{{ route('admin.cms.our_story.index') }}"
+                                class="menu-link {{ request()->routeIs(['admin.cms.our_story.*']) ? 'active show' : '' }}">
+                                <span class="menu-bullet">
+                                    <span class="bullet bullet-dot"></span>
+                                </span>
+                                <span class="menu-title">Our Story</span>
+                            </a>
+                        </div>
+
+                        <div class="menu-item">
+                            <a href="{{ route('admin.cms.our_mission.index') }}"
+                                class="menu-link {{ request()->routeIs(['admin.cms.our_mission.*']) ? 'active show' : '' }}">
+                                <span class="menu-bullet">
+                                    <span class="bullet bullet-dot"></span>
+                                </span>
+                                <span class="menu-title">Our Mission</span>
+                            </a>
+                        </div>
+
+                        <div class="menu-item">
+                            <a href="{{ route('admin.cms.our_vision.index') }}"
+                                class="menu-link {{ request()->routeIs(['admin.cms.our_vision.*']) ? 'active show' : '' }}">
+                                <span class="menu-bullet">
+                                    <span class="bullet bullet-dot"></span>
+                                </span>
+                                <span class="menu-title">Our Vision</span>
+                            </a>
+                        </div>
+
+                        <div class="menu-item">
+                            <a href="{{ route('admin.cms.what_we_offer.index') }}"
+                                class="menu-link {{ request()->routeIs(['admin.cms.what_we_offer.*']) ? 'active show' : '' }}">
+                                <span class="menu-bullet">
+                                    <span class="bullet bullet-dot"></span>
+                                </span>
+                                <span class="menu-title">what We Offer</span>
+                            </a>
+                        </div>
+
                         <div class="menu-item">
                             <a href="{{ route('admin.cms.why_choose_us.index') }}"
                                 class="menu-link {{ request()->routeIs(['admin.cms.why_choose_us.*']) ? 'active show' : '' }}">
@@ -140,6 +193,7 @@
                                 <span class="menu-title">Why Choose Us</span>
                             </a>
                         </div>
+
 
                         <div class="menu-item">
                             <a href="{{ route('admin.cms.how_it_works.index') }}"
@@ -151,7 +205,7 @@
                             </a>
                         </div>
                         <div data-kt-menu-trigger="click"
-                            class="menu-item {{ request()->routeIs(['admin.cms.why_choose_items.*','admin.cms.our_process.*']) ? 'active show' : '' }} menu-accordion">
+                            class="menu-item {{ request()->routeIs(['admin.cms.why_choose_items.*', 'admin.cms.our_process.*']) ? 'active show' : '' }} menu-accordion">
                             <span class="menu-link">
                                 <span class="menu-icon">
                                     <i class="fa-regular fa-file fs-2"></i>
