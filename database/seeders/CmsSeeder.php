@@ -66,7 +66,7 @@ class CmsSeeder extends Seeder
             ],
 
             [
-                'page_name' => Page::OUR_STORY->value,
+                'page_name' => Page::ABOUT_US->value,
                 'section_name' => Section::OUR_STORY->value,
                 'title' => 'Our Story',
                 'sub_title' => "Lorem Ipsum is simply dummy text ofwhen antly with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum",
@@ -82,7 +82,7 @@ class CmsSeeder extends Seeder
                 'updated_at' => now(),
             ],
             [
-                'page_name' => Page::OUR_MISSION->value,
+                'page_name' => Page::ABOUT_US->value,
                 'section_name' => Section::OUR_MISSION->value,
                 'title' => 'Our Mission',
                 'sub_title' => "Lorem Ipsum is simply dummy text ofwhen antly with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum",
@@ -98,7 +98,7 @@ class CmsSeeder extends Seeder
                 'updated_at' => now(),
             ],
             [
-                'page_name' => Page::OUR_VISION->value,
+                'page_name' => Page::ABOUT_US->value,
                 'section_name' => Section::OUR_VISION->value,
                 'title' => 'Our Vision',
                 'sub_title' => "Lorem Ipsum is simply dummy text ofwhen antly with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum",
@@ -132,7 +132,7 @@ class CmsSeeder extends Seeder
             // ],
 
             [
-                'page_name' => Page::What_WE_Offer->value,
+                'page_name' => Page::ABOUT_US->value,
                 'section_name' => Section::CUSTOM_PACKAGE->value,
                 'title' => 'Custom Packaging',
                 'sub_title' => "Lorem Ipsum is simply dummy text ofwhen antly with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum",
@@ -149,7 +149,7 @@ class CmsSeeder extends Seeder
             ],
 
             [
-                'page_name' => Page::What_WE_Offer->value,
+                'page_name' => Page::ABOUT_US->value,
                 'section_name' => Section::STOCK_OPTION->value,
                 'title' => 'Stock Option',
                 'sub_title' => "Lorem Ipsum is simply dummy text ofwhen antly with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum",
@@ -166,7 +166,7 @@ class CmsSeeder extends Seeder
             ],
 
             [
-                'page_name' => Page::What_WE_Offer->value,
+                'page_name' => Page::ABOUT_US->value,
                 'section_name' => Section::SUSTAINABLE_CHOICE->value,
                 'title' => 'Sustainable Choice',
                 'sub_title' => "Lorem Ipsum is simply dummy text ofwhen antly with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum",

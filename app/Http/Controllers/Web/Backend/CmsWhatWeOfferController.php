@@ -12,9 +12,9 @@ class CmsWhatWeOfferController extends Controller
 {
     public function index()
     {
-        $custom_package = Cms::where('page_name', Page::What_WE_Offer->value)->where('section_name', Section::CUSTOM_PACKAGE->value)->first();
-        $stock_option = Cms::where('page_name', Page::What_WE_Offer->value)->where('section_name', Section::STOCK_OPTION->value)->first();
-        $sustainable_choice = Cms::where('page_name', Page::What_WE_Offer->value)->where('section_name', Section::SUSTAINABLE_CHOICE->value)->first();
+        $custom_package = Cms::where('page_name', Page::ABOUT_US->value)->where('section_name', Section::CUSTOM_PACKAGE->value)->first();
+        $stock_option = Cms::where('page_name', Page::ABOUT_US->value)->where('section_name', Section::STOCK_OPTION->value)->first();
+        $sustainable_choice = Cms::where('page_name', Page::ABOUT_US->value)->where('section_name', Section::SUSTAINABLE_CHOICE->value)->first();
         return view('backend.layouts.cms.offer-section.index', compact('custom_package', 'stock_option', 'sustainable_choice'));
     }
 
@@ -26,7 +26,7 @@ class CmsWhatWeOfferController extends Controller
             'image_url'  => 'nullable|image|mimes:png,jpg,jpeg,svg|max:2048',
         ]);
 
-        $what_we_offer = Cms::where('page_name', Page::What_WE_Offer->value)->where('section_name', Section::CUSTOM_PACKAGE->value)->first();
+        $what_we_offer = Cms::where('page_name', Page::ABOUT_US->value)->where('section_name', Section::CUSTOM_PACKAGE->value)->first();
 
 
         if ($request->hasFile('image_url')) {
@@ -44,11 +44,11 @@ class CmsWhatWeOfferController extends Controller
 
         Cms::updateOrCreate(
             [
-                'page_name' => Page::What_WE_Offer->value,
+                'page_name' => Page::ABOUT_US->value,
                 'section_name' => Section::CUSTOM_PACKAGE->value,
             ],
             [
-                'page_name' => Page::What_WE_Offer->value,
+                'page_name' => Page::ABOUT_US->value,
                 'section_name' => Section::CUSTOM_PACKAGE->value,
                 'title' => $request->title,
                 'sub_title' => $request->sub_title,

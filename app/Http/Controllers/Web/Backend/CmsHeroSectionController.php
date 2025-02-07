@@ -116,7 +116,7 @@ class CmsHeroSectionController extends Controller
 
     public function ourStory()
     {
-        $our_story = Cms::where('page_name', Page::OUR_STORY->value)->where('section_name', Section::OUR_STORY->value)->first();
+        $our_story = Cms::where('page_name', Page::ABOUT_US->value)->where('section_name', Section::OUR_STORY->value)->first();
         return view('backend.layouts.cms.our-story-section.index', compact('our_story'));
     }
 
@@ -128,7 +128,7 @@ class CmsHeroSectionController extends Controller
             'image_url'  => 'nullable|image|mimes:png,jpg,jpeg,svg|max:2048',
         ]);
 
-        $out_story = Cms::where('page_name', Page::OUR_STORY->value)->where('section_name', Section::OUR_STORY->value)->first();
+        $out_story = Cms::where('page_name', Page::ABOUT_US->value)->where('section_name', Section::OUR_STORY->value)->first();
 
 
         if ($request->hasFile('image_url')) {
@@ -147,11 +147,11 @@ class CmsHeroSectionController extends Controller
         try {
             CMS::updateOrCreate(
                 [
-                    'page_name' => Page::OUR_STORY->value,
+                    'page_name' => Page::ABOUT_US->value,
                     'section_name' => Section::OUR_STORY->value,
                 ],
                 [
-                    'page_name' => Page::OUR_STORY->value,
+                    'page_name' => Page::ABOUT_US->value,
                     'section_name' => Section::OUR_STORY->value,
                     'title' => $request->title,
                     'sub_title' => $request->sub_title,
@@ -168,7 +168,7 @@ class CmsHeroSectionController extends Controller
 
     public function ourMission()
     {
-        $our_mission = Cms::where('page_name', Page::OUR_MISSION->value)->where('section_name', Section::OUR_MISSION->value)->first();
+        $our_mission = Cms::where('page_name', Page::ABOUT_US->value)->where('section_name', Section::OUR_MISSION->value)->first();
         return view('backend.layouts.cms.our-mission-section.index', compact('our_mission'));
     }
 
@@ -180,7 +180,7 @@ class CmsHeroSectionController extends Controller
             'image_url'  => 'nullable|image|mimes:png,jpg,jpeg,svg|max:2048',
         ]);
 
-        $our_mission = Cms::where('page_name', Page::OUR_MISSION->value)->where('section_name', Section::OUR_MISSION->value)->first();
+        $our_mission = Cms::where('page_name', Page::ABOUT_US->value)->where('section_name', Section::OUR_MISSION->value)->first();
 
 
         if ($request->hasFile('image_url')) {
@@ -199,11 +199,11 @@ class CmsHeroSectionController extends Controller
         try {
             CMS::updateOrCreate(
                 [
-                    'page_name' => Page::OUR_MISSION->value,
+                    'page_name' => Page::ABOUT_US->value,
                     'section_name' => Section::OUR_MISSION->value,
                 ],
                 [
-                    'page_name' => Page::OUR_MISSION->value,
+                    'page_name' => Page::ABOUT_US->value,
                     'section_name' => Section::OUR_MISSION->value,
                     'title' => $request->title,
                     'sub_title' => $request->sub_title,
@@ -219,7 +219,7 @@ class CmsHeroSectionController extends Controller
 
     public function ourVision()
     {
-        $our_vision = Cms::where('page_name', Page::OUR_VISION->value)->where('section_name', Section::OUR_VISION->value)->first();
+        $our_vision = Cms::where('page_name', Page::ABOUT_US->value)->where('section_name', Section::OUR_VISION->value)->first();
         return view('backend.layouts.cms.our-vision-section.index', compact('our_vision'));
     }
 
@@ -231,7 +231,7 @@ class CmsHeroSectionController extends Controller
             'image_url'  => 'nullable|image|mimes:png,jpg,jpeg,svg|max:2048',
         ]);
 
-        $our_vision = Cms::where('page_name', Page::OUR_VISION->value)->where('section_name', Section::OUR_VISION->value)->first();
+        $our_vision = Cms::where('page_name', Page::ABOUT_US->value)->where('section_name', Section::OUR_VISION->value)->first();
 
 
         if ($request->hasFile('image_url')) {
@@ -250,11 +250,11 @@ class CmsHeroSectionController extends Controller
         try {
             CMS::updateOrCreate(
                 [
-                    'page_name' => Page::OUR_VISION->value,
+                    'page_name' => Page::ABOUT_US->value,
                     'section_name' => Section::OUR_VISION->value,
                 ],
                 [
-                    'page_name' => Page::OUR_VISION->value,
+                    'page_name' => Page::ABOUT_US->value,
                     'section_name' => Section::OUR_VISION->value,
                     'title' => $request->title,
                     'sub_title' => $request->sub_title,
@@ -271,7 +271,7 @@ class CmsHeroSectionController extends Controller
 
     public function weOffer()
     {
-        $what_we_offer = Cms::where('page_name', Page::What_WE_Offer->value)->where('section_name', Section::What_WE_Offer->value)->first();
+        $what_we_offer = Cms::where('page_name', Page::ABOUT_US->value)->where('section_name', Section::What_WE_Offer->value)->first();
         return view('backend.layouts.cms.what-we-offer.index', compact('what_we_offer'));
     }
 
@@ -286,11 +286,11 @@ class CmsHeroSectionController extends Controller
         try {
             CMS::updateOrCreate(
                 [
-                    'page_name' => Page::What_WE_Offer->value,
+                    'page_name' => Page::ABOUT_US->value,
                     'section_name' => Section::What_WE_Offer->value,
                 ],
                 [
-                    'page_name' => Page::What_WE_Offer->value,
+                    'page_name' => Page::ABOUT_US->value,
                     'section_name' => Section::What_WE_Offer->value,
                     'title' => $request->title,
                     'sub_title' => $request->sub_title,
