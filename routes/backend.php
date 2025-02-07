@@ -73,9 +73,9 @@ Route::controller(CmsHeroSectionController::class)->group(function () {
     Route::get('/cms-our-vision-section', 'ourVision')->name('admin.cms.our_vision.index');
     Route::post('/cms-our-vision-section/update', 'ourVisionUpdate')->name('admin.cms.our_vision.update');
 
-    //What we offer
-    Route::get('/cms-what-we-offer', 'weOffer')->name('admin.cms.what_we_offer.index');
-    Route::post('/cms-what-we-offer/update', 'offerUpdate')->name('admin.cms.what_we_offer.update');
+    // //What we offer
+    // Route::get('/cms-what-we-offer', 'weOffer')->name('admin.cms.what_we_offer.index');
+    // Route::post('/cms-what-we-offer/update', 'offerUpdate')->name('admin.cms.what_we_offer.update');
 
 
     //why choose us
@@ -92,14 +92,12 @@ Route::controller(CmsWorkSectionController::class)->group(function () {
 });
 
 
-// Route::controller(CmsWhatWeOfferController::class)->group(function () {
-//     Route::get('/cms-what-we-offer', 'index')->name('admin.cms.what_we_offer.index');
-//     Route::post('/cms-what-we-offer/update', 'update')->name('admin.cms.what_we_offer.update');
-//     // Route::post('/cms-work-step-1/update', 'step1')->name('admin.cms.work_step_1.update');
-//     // Route::post('/cms-work-step-2/update', 'step2')->name('admin.cms.work_step_2.update');
-//     // Route::post('/cms-work-step-3/update', 'step3')->name('admin.cms.work_step_3.update');
-//     // Route::post('/cms-work-step-4/update', 'step4')->name('admin.cms.work_step_4.update');
-// });
+Route::controller(CmsWhatWeOfferController::class)->group(function () {
+    Route::get('/offer-section', 'index')->name('admin.cms.offer-section.index');
+    Route::post('/custom-package/update', 'customPackage')->name('admin.cms.custom_package.update');
+    Route::post('/stock-option/update', 'stockOption')->name('admin.cms.stock_option.update');
+    Route::post('/sustainable-choice/update', 'sustainableChoicestockOption')->name('admin.cms.sustainable_choice.update');
+});
 
 // why choose items
 Route::controller(WhyChooseController::class)->group(function () {

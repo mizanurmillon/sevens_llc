@@ -30,6 +30,11 @@ enum Section: string
 
     case What_WE_Offer = 'What_WE_Offer';
 
+
+    case CUSTOM_PACKAGE = 'custom_package';
+    case STOCK_OPTION = 'stock_option';
+    case SUSTAINABLE_CHOICE = 'sustainable_choice';
+
     public static function getHome()
     {
         return [
@@ -45,6 +50,10 @@ enum Section: string
             self::OUR_VISION->value => ['item' => 1, 'type' => 'first'],
 
             self::What_WE_Offer->value => ['item' => 1, 'type' => 'first'],
+
+            self::CUSTOM_PACKAGE->value => ['item' => 1, 'type' => 'first'],
+            self::STOCK_OPTION->value => ['item' => 1, 'type' => 'first'],
+            self::SUSTAINABLE_CHOICE->value => ['item' => 1, 'type' => 'first'],
         ];
     }
 }
