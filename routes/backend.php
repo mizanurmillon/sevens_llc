@@ -95,4 +95,5 @@ Route::controller(OrderController::class)->group(function () {
     Route::get('/orders', 'index')->name('orders.index'); 
     Route::post('/order/status/{id}','changeStatus')->name('orders.status');
     Route::get('/order/show/{id}', 'show')->name('order.show');
+    Route::delete('/order/destroy/{id}', 'destroy')->name('orders.destroy');
 });

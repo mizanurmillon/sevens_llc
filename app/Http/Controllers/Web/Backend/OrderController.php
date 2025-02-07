@@ -25,7 +25,7 @@ class OrderController extends Controller
                 ->addColumn('image', function ($row) {
                     $url = asset($row->image);
                     if(empty($row->image)){
-                        $url = asset('backend/images/placeholder/image_placeholder.png');
+                        $url = 'backend/images/placeholder/image_placeholder.png';
                     }
                     $image       = "<img src='$url' width='50' height='50'>";
                     return $image;
@@ -33,10 +33,13 @@ class OrderController extends Controller
                 ->addColumn('logo', function ($row) {
                     $url = asset($row->logo);
                     if(empty($row->logo)){
-                        $url = asset('backend/images/placeholder/image_placeholder.png');
+                        $image = "No Logo";
+                        return $image;
+                    }else{
+                        $image       = "<img src='$url' width='50' height='50' alt='Logo'>";
+                        return $image;
                     }
-                    $image       = "<img src='$url' width='50' height='50'>";
-                    return $image;
+                   
                 })
 
                 ->addColumn('category_name', function ($row) {
@@ -63,6 +66,9 @@ class OrderController extends Controller
                                 <a href="'.route('order.show', $data->id).'" type="button" class="btn btn-primary text-white btn-sm" title="Edit">
                               <i class="bi bi-eye-fill"></i>
                               </a>
+                              <button type="button" class="btn btn-danger btn-sm" title="Delete" onclick="showDeleteConfirm(' . $data->id . ')" title="Delete">
+                              <i class="bi bi-trash"></i>
+                              </button>
                             </div>';
                     return $edit;
                 })
@@ -100,6 +106,32 @@ class OrderController extends Controller
         $order = Order::with('user', 'category')->findOrFail($id);
         // dd($order);
         return view('backend.layouts.order.show', compact('order'));
+    }
+
+    public function destroy($id)
+    {
+        $data = Order::findOrFail($id);
+
+        if($data->image){
+            $previousImagePath = public_path($data->image);
+            if (file_exists($previousImagePath)) {
+                unlink($previousImagePath);
+            }
+        }
+
+        if($data->logo){
+            $previousImagePath = public_path($data->logo);
+            if (file_exists($previousImagePath)) {
+                unlink($previousImagePath);
+            }
+        }
+
+        $data->delete();
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Blog deleted successfully!'
+        ]);
     }
 
 }

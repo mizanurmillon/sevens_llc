@@ -52,11 +52,15 @@ class OrderController extends Controller
         if ($request->hasFile('image')) {
             $image = $request->file('image');
             $imageName = uploadImage($image, 'order');
+        }else{
+            $imageName = null;
         }
 
         if ($request->hasFile('logo')) {
             $logo = $request->file('logo');
             $logoName = uploadImage($logo, 'order');
+        }else{
+            $logoName = null;
         }
 
         $order = Order::create([

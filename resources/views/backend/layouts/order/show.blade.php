@@ -71,7 +71,23 @@
             <div class="col-lg-8 col-md-4 order-0">
                 <div class="card">
                     <div class="card-body">
-                        <h4 class="card-title mb-3" style="color: rgb(11 123 247) !important">Order Product information</h4>
+                        <h4 class="card-title mb-3" style="color: rgb(11 123 247) !important">Order Product information
+                            <span class="float-end">
+                                @if($order->status == 'pending')
+                                    <span class="badge bg-info text-white">Pending</span>
+                                @elseif($order->status == 'confirmed')
+                                    <span class="badge bg-primary text-white">Confirmed</span>
+                                @elseif($order->status == 'processing')
+                                    <span class="badge bg-warning text-white">Processing</span>
+                                @elseif($order->status == 'shipped')
+                                    <span class="badge bg-info text-white">Shipped</span>
+                                @elseif($order->status == 'delivered')
+                                    <span class="badge bg-success text-white">Delivered</span>
+                                @elseif($order->status == 'canceled')
+                                    <span class="badge bg-danger text-white">Canceled</span>
+                                @endif
+                            </span>
+                        </h4>
                             <p class="p-0 m-0">Product Category: <span class="text-muted">{{ $order->category?->name ?? 'N/A' }}</span> </p>
                             <p class="p-0 m-0">Item Type: <span class="text-muted">{{  $order->item_type ?? 'N/A'}} </span></p>
                             <p class="p-0 m-0">Material: <span class="text-muted">{{  $order->material ?? 'N/A'}} </span></p>
@@ -94,17 +110,24 @@
                             <p class="p-0 m-0">Brand Text: <span class="text-muted">{{  $order->brand_text ?? 'N/A'}} </span></p>
                             <p class="p-0 m-0">Design Placement: <span class="text-muted">{{  $order->design_placement ?? 'N/A'}} </span></p>
                             <p class="p-0 m-0">Logo Included: <span class="text-muted">@if($order->logo_included == 1) Yes @else No @endif</span><span>
-                                <img src="{{ asset($order->logo ?? 'backend/images/placeholder/image_placeholder.png') }}" alt="" style="width: 10rem; height: 8rem;">    
-                            </span></p>
+                               @if($order->logo_included == 1) 
+                                <a href="{{ asset($order->logo) }}" target="_blank" download><img src="{{ asset($order->logo ?? 'backend/images/placeholder/image_placeholder.png') }}" alt="" style="width: 50; height: 50;"></a>
+                               @endif
 
-                            <p class="p-0 m-0">Design Image: <span class="text-muted"><img src="{{ asset($order->image ?? 'backend/images/placeholder/image_placeholder.png') }}" alt="" style="width: 50; height: 50;"></p>
+                            </span></p><br>
+
+                            <p class="p-0 m-0">Design Image: <span class="text-muted">
+                              <img src="{{ asset($order->image ?? 'backend/images/placeholder/image_placeholder.png') }}" alt="" style="width: 50; height: 50;">
+                            </p>
                     </div>
                 </div>
             </div>
             <div class="col-lg-4 col-md-8 order-0">
                 <div class="card">
                     <div class="card-body">
-                        <h4 class="card-title" style="color: rgb(11 123 247) !important">Customer Information</h4>
+                        <h4 class="card-title" style="color: rgb(11 123 247) !important">Customer Information
+                            <a href="{{ route('orders.index') }}" class="btn btn-danger float-end">Back</a>
+                        </h4>
                         <div class="items-center mb-4">
                             <img src="{{ asset( $order->user?->avatar ?? 'backend/images/placeholder/image_placeholder.png') }}"
                                 alt="Customer Image" class="rounded mb-2" style="width: 3rem; height: 3rem;">
