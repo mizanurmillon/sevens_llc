@@ -7,6 +7,10 @@ use App\Http\Controllers\Api\Auth\RegisterController;
 use App\Http\Controllers\Api\UserController;
 use App\Http\Controllers\Api\Web\HomePageController;
 use App\Http\Controllers\Api\Web\OrderController;
+use App\Http\Controllers\Api\ProductController;
+use App\Http\Controllers\Api\SocialMediaController;
+use App\Http\Controllers\Api\SystemSettingController;
+use App\Http\Controllers\Api\DynamicPageController;
 
 /*
 |--------------------------------------------------------------------------
@@ -20,8 +24,22 @@ use App\Http\Controllers\Api\Web\OrderController;
 */
 
 
+
 //Social Login
 Route::post('/social-login', [SocialAuthController::class, 'socialLogin']);
+
+// Product List
+Route::get('/product-list', [ProductController::class, 'productList']);
+Route::get('/explore-all', [ProductController::class, 'exploreAll']);
+
+//SocialMedia
+Route::get('/social-media', [SocialMediaController::class, 'socialMedia']);
+
+//SystemSetting
+Route::get('/system-setting', [SystemSettingController::class, 'systemSetting']);
+
+//
+Route::get('/dynamic-page', [DynamicPageController::class, 'dynamicPage']);
 
 //Register API
 Route::controller(RegisterController::class)->prefix('users/register')->group(function () {
@@ -54,7 +72,7 @@ Route::controller(LoginController::class)->prefix('users/login')->group(function
     Route::post('/reset-password', 'resetPassword');
 });
 
-Route::group(['middleware' => ['jwt.verify']], function() {
+Route::group(['middleware' => ['jwt.verify']], function () {
 
     Route::controller(UserController::class)->prefix('users')->group(function () {
         Route::get('/data', 'userData');
