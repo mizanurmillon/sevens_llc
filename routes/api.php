@@ -5,6 +5,8 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\SocialAuthController;
 use App\Http\Controllers\Api\Auth\RegisterController;
 use App\Http\Controllers\Api\UserController;
+use App\Http\Controllers\Api\Web\HomePageController;
+use App\Http\Controllers\Api\Web\OrderController;
 
 /*
 |--------------------------------------------------------------------------
@@ -63,4 +65,13 @@ Route::group(['middleware' => ['jwt.verify']], function() {
         Route::post('/change-password', 'changePassword');
     });
 
+    Route::controller(OrderController::class)->group(function () {
+        Route::post('/place-order', 'placeOrder');
+    });
+
+});
+
+Route::controller(HomePageController::class)->group(function () {
+    Route::get('/home', 'getHome');
+    Route::get('/about-us', 'getAbout');
 });

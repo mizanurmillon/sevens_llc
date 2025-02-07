@@ -82,7 +82,40 @@
                 </div>
 
                 <div data-kt-menu-trigger="click"
-                    class="menu-item {{ request()->routeIs(['admin.blog.categories.*', 'admin.blog.*']) ? 'active show' : '' }} menu-accordion">
+                    class="menu-item {{ request()->routeIs(['orders.index','order.show']) ? 'active show' : '' }} menu-accordion">
+                    <span class="menu-link">
+                        <span class="menu-icon">
+                            <i class="fa-regular fa-file fs-2"></i>
+                        </span>
+                        <span class="menu-title">Orders</span>
+                        <span class="menu-arrow"></span>
+                    </span>
+                    <div class="menu-sub menu-sub-accordion">
+                        <div class="menu-item">
+                            <a href="{{ route('orders.index') }}"
+                                class="menu-link  {{ Request::routeIs(['orders.index', 'order.show']) && empty(request('status')) ? 'active open' : '' }}">
+                                <span class="menu-bullet">
+                                    <span class="bullet bullet-dot"></span>
+                                </span>
+                                <span class="menu-title">All Orders</span>
+                            </a>
+                        </div>
+                        @foreach (\App\Enum\OrderStatus::keys() as $status)
+                        <div class="menu-item">
+                            <a href="{{ route('orders.index',['status' => $status]) }}"
+                                class="menu-link {{ Request::routeIs('orders.index') && request('status') == $status ? 'active open' : '' }}">
+                                <span class="menu-bullet">
+                                    <span class="bullet bullet-dot"></span>
+                                </span>
+                                <span class="menu-title">{{ ucfirst($status) }}</span>
+                            </a>
+                        </div>
+                        @endforeach
+                    </div>
+                </div>
+
+                <div data-kt-menu-trigger="click"
+                    class="menu-item {{ request()->routeIs(['admin.blog.categories.*', 'admin.blogs.*']) ? 'active show' : '' }} menu-accordion">
                     <span class="menu-link">
                         <span class="menu-icon">
                             <i class="fa-regular fa-file fs-2"></i>
@@ -93,7 +126,7 @@
                     <div class="menu-sub menu-sub-accordion">
                         <div class="menu-item">
                             <a href="{{ route('admin.blog.categories.index') }}"
-                                class="menu-link {{ request()->routeIs(['admin.blogs.categories.*']) ? 'active show' : '' }}">
+                                class="menu-link {{ request()->routeIs(['admin.blog.categories.*']) ? 'active show' : '' }}">
                                 <span class="menu-bullet">
                                     <span class="bullet bullet-dot"></span>
                                 </span>

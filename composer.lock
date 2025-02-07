@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "154a23ba243b2a47b9a36b24e4d432d4",
+    "content-hash": "6c889ab347aeed11c2f0325ce2aea947",
     "packages": [
         {
             "name": "brick/math",
@@ -4044,6 +4044,56 @@
                 }
             ],
             "time": "2024-04-27T21:32:50+00:00"
+        },
+        {
+            "name": "rexlabs/enum",
+            "version": "2.4.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/rexlabsio/enum-php.git",
+                "reference": "b4d4be2f194ffbf239946de7fd7908e4c01263e8"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/rexlabsio/enum-php/zipball/b4d4be2f194ffbf239946de7fd7908e4c01263e8",
+                "reference": "b4d4be2f194ffbf239946de7fd7908e4c01263e8",
+                "shasum": ""
+            },
+            "require": {
+                "php": ">=7.0 <8.5"
+            },
+            "require-dev": {
+                "phpunit/phpunit": "^6.5.7|^7.5|^8.5"
+            },
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "Rexlabs\\Enum\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Jodie Dunlop",
+                    "email": "jodie.dunlop@rexlabs.com.au"
+                }
+            ],
+            "description": "Enumeration (enum) implementation for PHP",
+            "keywords": [
+                "constants",
+                "enum",
+                "enumeration",
+                "library",
+                "valuelist"
+            ],
+            "support": {
+                "issues": "https://github.com/rexlabsio/enum-php/issues",
+                "source": "https://github.com/rexlabsio/enum-php/tree/2.4.0"
+            },
+            "time": "2025-01-07T23:22:51+00:00"
         },
         {
             "name": "symfony/clock",

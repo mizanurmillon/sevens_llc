@@ -30,4 +30,15 @@ enum Section : string
             self::WORKS_STEP_4->value => ['item' => 1, 'type' => 'first'],
         ];
     }
+
+    public static function getAboutUs()
+    {
+        return [
+            self::WHY_CHOOSE_ITEMS->value => ['item' => 6, 'type' => 'get'],
+            self::PROCESS_1->value => ['item' => 1, 'type' => 'first'],
+            self::PROCESS_2->value => ['item' => 1, 'type' => 'first'],
+            self::PROCESS_3->value => ['item' => 1, 'type' => 'first'],
+            self::PROCESS_FINAL->value => ['item' => 1, 'type' => 'first'],
+        ];
+    }
 }

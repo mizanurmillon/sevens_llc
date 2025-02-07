@@ -2,14 +2,15 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Web\Backend\BlogController;
+use App\Http\Controllers\Web\Backend\OrderController;
 use App\Http\Controllers\Web\Backend\ProductController;
 use App\Http\Controllers\Web\Backend\CategoryController;
 use App\Http\Controllers\Web\Backend\DashboardController;
+use App\Http\Controllers\Web\Backend\WhyChooseController;
+use App\Http\Controllers\Web\Backend\OurProcessController;
 use App\Http\Controllers\Web\Backend\BlogCategoryController;
 use App\Http\Controllers\Web\Backend\CmsHeroSectionController;
 use App\Http\Controllers\Web\Backend\CmsWorkSectionController;
-use App\Http\Controllers\Web\Backend\OurProcessController;
-use App\Http\Controllers\Web\Backend\WhyChooseController;
 
 Route::get('/dashboard', [DashboardController::class, 'index'])->name('admin.dashboard');
 
@@ -87,4 +88,11 @@ Route::controller(OurProcessController::class)->group(function () {
    Route::post('/cms-process-2/update', 'process2')->name('admin.cms.process_2.update');
    Route::post('/cms-process-3/update', 'process3')->name('admin.cms.process_3.update');
    Route::post('/cms-process-finel/update', 'processFinal')->name('admin.cms.process_final.update');
+});
+
+//order status
+Route::controller(OrderController::class)->group(function () {
+    Route::get('/orders', 'index')->name('orders.index'); 
+    Route::post('/order/status/{id}','changeStatus')->name('orders.status');
+    Route::get('/order/show/{id}', 'show')->name('order.show');
 });
