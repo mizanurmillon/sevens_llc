@@ -32,7 +32,14 @@
 
     <section>
         <div class="container-fluid">
+
+            <form action="{{ route('stripe.checkout')}}" method="post">
+                @csrf
+                <button type="submit" class="btn btn-primary">Checkout</button>
+            </form>
+            
             <div class="row">
+
                 <div class="col-12 col-md-4 col-lg-3 mt-4">
                     <div class="card">
                         <div class="card-body d-flex justify-content-between">

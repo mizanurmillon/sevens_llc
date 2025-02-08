@@ -57,8 +57,18 @@
         <p style="font-weight: bold; pading-top: 0px;">Amount: <span>{{ $data->amount }}</span></p>
         <p style="font-weight: bold; pading-top: 0px;">Quantity: <span>{{ $data->quantity }}</span></p>
 
-        <p><a href="#" class="code">Pay Now</a></p>
 
+        <a href="{{ route('stripe.checkout', [
+            'order_id' => $data->order->id,
+            'email' => $data->order->email,
+            'product_name' => $data->order->category->name,
+            'amount' => $data->amount,
+            'quantity' => $data->quantity,
+            'invoice_number' => $data->invoice_number,
+            'invoice_id' => $data->id
+        ]) }}">Pay Now</a>
+
+        
         <p>Notes: {{ $data->notes }}</p>
 
         <p>Best regards,</p>
