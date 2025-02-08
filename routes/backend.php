@@ -126,6 +126,9 @@ Route::controller(OrderController::class)->group(function () {
     Route::post('/order/status/{id}','changeStatus')->name('orders.status');
     Route::get('/order/show/{id}', 'show')->name('order.show');
     Route::delete('/order/destroy/{id}', 'destroy')->name('orders.destroy');
+
+    Route::get('/order/invoice/{id}', 'invoice')->name('orders.invoice');
+    Route::post('/order/invoice/store/{id}', 'store')->name('orders.invoice.store');
 });
 
    

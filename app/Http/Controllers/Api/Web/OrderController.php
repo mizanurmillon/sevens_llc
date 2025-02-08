@@ -15,7 +15,7 @@ class OrderController extends Controller
     {
         $validator =Validator::make($request->all(),[
             'full_name' => 'required|string|max:255',
-            'email' => 'required|email|unique:orders,email',
+            'email' => 'required|email',
             'phone' => 'required|numeric',
             'address' => 'required|string|max:255',
             'company_name' => 'required|string|max:255',

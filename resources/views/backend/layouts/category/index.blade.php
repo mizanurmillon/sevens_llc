@@ -366,7 +366,7 @@
 
             var formData = $(this).serialize();
             var id = $(this).find("#category_id").val();
-            console.log(id);
+            // console.log(id);
 
             var url = "{{ route('admin.categories.update') }}";
 

@@ -1,9 +1,8 @@
 <?php
-
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
 
 class Order extends Model
 {
@@ -12,13 +11,13 @@ class Order extends Model
     protected $guarded = [];
 
     protected $casts = [
-        'id' => 'integer',
-        'user_id' => 'integer',
-        'category_id' => 'integer',
+        'id'            => 'integer',
+        'user_id'       => 'integer',
+        'category_id'   => 'integer',
         'logo_included' => 'boolean',
-        'label' => 'boolean',
-        'reoccurring' => 'boolean',
-        'quantity' => 'integer',
+        'label'         => 'boolean',
+        'reoccurring'   => 'boolean',
+        'quantity'      => 'integer',
     ];
 
     protected $hidden = [
@@ -36,4 +35,10 @@ class Order extends Model
     {
         return $this->belongsTo(Category::class);
     }
+
+    public function order_invoice()
+    {
+        return $this->hasOne(OrderInvoice::class);
+    }
+
 }

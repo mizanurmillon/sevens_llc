@@ -37,7 +37,7 @@ return new class extends Migration
             $table->integer('quantity');
             $table->boolean('reoccurring')->default(false);
             $table->text('address');
-            $table->enum('status', ['pending','confirmed','processing','shipped','completed','delivered','canceled'])->default('pending'); // Replace with actual statuses
+            $table->enum('status', ['pending','paid','confirmed','processing','shipped','completed','delivered','canceled'])->default('pending'); // Replace with actual statuses
             $table->timestamps();
         });
     }

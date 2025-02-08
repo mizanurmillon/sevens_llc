@@ -4,8 +4,11 @@ namespace App\Http\Controllers\Web\Backend;
 
 use App\Models\Order;
 use App\Enum\OrderStatus;
+use App\Models\OrderInvoice;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
+use App\Mail\InvoiceMail;
+use Illuminate\Support\Facades\Mail;
 use Yajra\DataTables\Facades\DataTables;
 
 class OrderController extends Controller
@@ -48,6 +51,18 @@ class OrderController extends Controller
                 ->addColumn('color_code', function ($row) {
                     return "<div style='background-color: " . $row->color_code . "; width: 100px; height: 20px; border-radius: 5px; color: #fff; text-align: center;'>". $row->color_code ."</div>";
                 })
+                ->addColumn('invoice_status', function ($row) {
+                    if (isset($row->order_invoice) && $row->order_invoice->status == 'paid') {
+                        return '<span class="badge badge-success">Paid</span>';
+                    } elseif(isset($row->order_invoice) && $row->order_invoice->status == 'sent'){
+                        return '<span class="badge badge-info">Sent</span>';
+                    }  elseif(isset($row->order_invoice) && $row->order_invoice->status == 'cancelled'){
+                        return '<span class="badge badge-danger">Cancelled</span>';
+                    }else {
+                        return '<span class="badge badge-warning">Pending</span>';
+                    }
+                })
+                
                 
                 ->addColumn('status', function ($row) {
                     // Map of status to colors
@@ -72,7 +87,7 @@ class OrderController extends Controller
                             </div>';
                     return $edit;
                 })
-                ->rawColumns(['status', 'action', 'image', 'logo', 'category_name', 'color_code'])
+                ->rawColumns(['status', 'action', 'image', 'logo', 'category_name', 'color_code', 'invoice_status'])
                 ->make(true);
         }
         return view('backend.layouts.order.index');
@@ -131,6 +146,52 @@ class OrderController extends Controller
         return response()->json([
             'success' => true,
             'message' => 'Blog deleted successfully!'
+        ]);
+    }
+
+    public function invoice($id)
+    {
+        $data = Order::findOrFail($id);
+
+        if (empty($data)) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Item not found.',
+            ], 404);
+        }
+
+        return response()->json([
+            'success' => true,
+            'data' => $data,
+        ]);
+    }
+
+    public function store(Request $request, $id)
+    {
+        $request->validate([
+            'amount' => 'required|numeric',
+            'notes' => 'nullable|string|max:4000',
+        ]);
+
+        $order = Order::find($id);
+        // dd($order);
+        if (!$order) {
+            return response()->json(['error' => 'Order not found'], 404);
+        }
+
+        $data = new OrderInvoice();
+        $data->order_id = $order->id;
+        $data->invoice_number = uniqid();
+        $data->amount = $request->amount;
+        $data->quantity = $order->quantity;
+        $data->notes = $request->notes;
+        $data->save();
+
+        Mail::to($data->order->email)->send(new InvoiceMail($data));
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Invoice created successfully!',
         ]);
     }
 

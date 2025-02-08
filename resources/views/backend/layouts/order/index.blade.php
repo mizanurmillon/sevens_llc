@@ -47,9 +47,8 @@
                                         <th>Design Options</th>
                                         <th>Color</th>
                                         <th>Size</th>
-                                        <th>Full Name</th>
-                                        <th>Email</th>
-                                        <th>Phone</th>
+                                        <th>Customer Name</th>
+                                        <th>Invoice Status</th>
                                         <th>logo</th>
                                         <th>Image</th>
                                         <th>Status</th>
@@ -150,17 +149,12 @@
                             searchable: true
                         },
                         {
-                            data: 'email',
-                            name: 'email',
+                            data: 'invoice_status',
+                            name: 'invoice_status',
                             orderable: true,
                             searchable: true
                         },
-                        {
-                            data: 'phone',
-                            name: 'phone',
-                            orderable: true,
-                            searchable: true
-                        },
+                        
                         {
                             data: 'logo',
                             name: 'logo',

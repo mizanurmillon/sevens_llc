@@ -7,6 +7,7 @@ use Rexlabs\Enum\Enum;
 class OrderStatus extends Enum
 {
     const PENDING = 'pending';
+    const PAID = 'paid';
     const CONFIRMED = 'confirmed';
     const PROCESSING = 'processing';
     const SHIPPED = 'shipped';
@@ -16,7 +17,8 @@ class OrderStatus extends Enum
     public static function map() : array
     {
         return [
-            self::PENDING    => 'yellow',
+            self::PENDING    => 'blue',
+            self::PAID       => 'green',
             self::CONFIRMED  => 'blue',
             self::PROCESSING => 'sky',
             self::SHIPPED    => 'orange',
