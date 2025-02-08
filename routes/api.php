@@ -31,6 +31,7 @@ Route::post('/social-login', [SocialAuthController::class, 'socialLogin']);
 // Product List
 Route::get('/product-list', [ProductController::class, 'productList']);
 Route::get('/explore-all', [ProductController::class, 'exploreAll']);
+Route::get('/product-search', [ProductController::class, 'productSearch']);
 
 //SocialMedia
 Route::get('/social-media', [SocialMediaController::class, 'socialMedia']);

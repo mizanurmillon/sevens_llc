@@ -356,4 +356,48 @@ class CmsHeroSectionController extends Controller
             return redirect()->back()->with('error', $e->getMessage());
         }
     }
+
+
+
+    // public function searchPersonalEvent(Request $request)
+    // {
+    //     try {
+    //         $searchEventName = $request->input('event_name');
+    //         $searchStartDate = $request->input('start_date');
+    //         $searchEndTime = $request->input('end_time');
+
+    //         $events = Event::with(['invitees:id,name,image'])
+    //             ->when($searchEventName, function ($query, $searchEventName) {
+    //                 $query->where('event_name', 'like', '%' . $searchEventName . '%');
+    //             })
+    //             ->when($searchStartDate, function ($query, $searchStartDate) {
+    //                 $query->where('start_date', 'like', '%' . $searchStartDate . '%');
+    //             })
+    //             ->when($searchEndTime, function ($query, $searchEndTime) {
+    //                 $query->where('end_time', 'like', '%' . $searchEndTime . '%');
+    //             })->where('visibility', 'personal')
+    //             ->get();
+
+
+
+    //         if ($events->isEmpty()) {
+    //             return $this->error([], 'No events found for the search term.', 404);
+    //         }
+
+    //         return $this->success(
+    //             $events,
+    //             'Successfully fetched Event list'
+    //         );
+    //     } catch (\Exception $e) {
+    //         Log::error('Error searching events: ' . $e->getMessage(), [
+    //             'stack' => $e->getTraceAsString()
+    //         ]);
+
+    //         return $this->error(
+    //             null,
+    //             'An error occurred while searching events. Please try again later.',
+    //             500
+    //         );
+    //     }
+    // }
 }
