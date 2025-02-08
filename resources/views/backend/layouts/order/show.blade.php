@@ -75,6 +75,8 @@
                             <span class="float-end">
                                 @if ($order->status == 'pending')
                                     <span class="badge bg-info text-white">Pending</span>
+                                @elseif($order->status == 'paid')
+                                    <span class="badge bg-success text-white">Paid</span>
                                 @elseif($order->status == 'confirmed')
                                     <span class="badge bg-primary text-white">Confirmed</span>
                                 @elseif($order->status == 'processing')

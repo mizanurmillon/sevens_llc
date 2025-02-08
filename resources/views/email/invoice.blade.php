@@ -66,7 +66,7 @@
             'quantity' => $data->quantity,
             'invoice_number' => $data->invoice_number,
             'invoice_id' => $data->id
-        ]) }}">Pay Now</a>
+        ]) }}" class="code">Pay Now</a>
 
         
         <p>Notes: {{ $data->notes }}</p>
