@@ -64,6 +64,7 @@ class OrderController extends Controller
         }
 
         $order = Order::create([
+            'order_number' => generateCode('Order', ''),
             'user_id' => $user->id,
             'full_name' => $request->full_name,
             'email' => $request->email,

@@ -89,9 +89,9 @@
                                     <span class="badge bg-danger text-white">Canceled</span>
                                 @endif
 
-                                @if($order->status == 'pending')
-                                <button type="button" class="btn btn-primary send-invoice"  data-bs-toggle="modal"
-                                    data-bs-target="#exampleModal" data-id="{{ $order->id }}">Invoice Sent</button>
+                                @if ($order->status == 'pending')
+                                    <button type="button" class="btn btn-primary send-invoice" data-bs-toggle="modal"
+                                        data-bs-target="#exampleModal" data-id="{{ $order->id }}">Invoice Sent</button>
                                 @endif
                             </span>
                         </h4>
@@ -201,7 +201,8 @@
                                 <p class="p-0 m-0 font-bold"
                                     style="font-size: 1.2rem; font-weight: bold; color: rgb(11 12 247) !important">
                                     {{ $order->company_name }}</p>
-                                <p class="p-0 m-0">Full Name: <span class="text-muted">{{ $order->full_name }}</span> </p>
+                                <p class="p-0 m-0">Full Name: <span class="text-muted">{{ $order->full_name }}</span>
+                                </p>
                                 <p class="p-0 m-0">Phone: <span class="text-muted">{{ $order->phone }} </span> </p>
                                 <p class="p-0 m-0">Email: <span class="text-muted">{{ $order->email }}</span></p>
                                 <p class="p-0 m-0">Address: <span class="text-muted">{{ $order->address }}</span></p>
@@ -215,20 +216,24 @@
                         <h4 class="card-title" style="color: rgb(11 123 247) !important">Billing Information</h4>
                         <div class="items-center mb-4">
                             <div>
-                                <p class="p-0 m-0">Invoice Number: <span class="text-muted">{{ $order->order_invoice?->invoice_number ?? 'N/A' }}</span> </p>
-                                <p class="p-0 m-0">Amount: <span class="text-muted">{{ $order->order_invoice?->amount ?? 'N/A' }} </span> </p>
-                                <p class="p-0 m-0">Quantity: <span class="text-muted">{{ $order->order_invoice?->quantity ?? 'N/A' }}</span></p>
+                                <p class="p-0 m-0">Invoice Number: <span
+                                        class="text-muted">{{ $order->order_invoice?->invoice_number ?? 'N/A' }}</span>
+                                </p>
+                                <p class="p-0 m-0">Amount: <span
+                                        class="text-muted">{{ $order->order_invoice?->amount ?? 'N/A' }} </span> </p>
+                                <p class="p-0 m-0">Quantity: <span
+                                        class="text-muted">{{ $order->order_invoice?->quantity ?? 'N/A' }}</span></p>
                                 <p class="p-0 m-0">Status: <span class="text-muted">
-                                    @if($order->order_invoice?->status == 'paid')
-                                        <span class="badge bg-success text-white">Paid</span>
-                                    @elseif($order->order_invoice?->status == 'sent')
-                                        <span class="badge bg-primary text-white">Sent</span>
-                                    @elseif($order->order_invoice?->status == 'cancelled')
-                                        <span class="badge bg-danger text-white">Cancelled</span>
-                                    @else
-                                        <span class="badge bg-info text-white">Pending</span>
-                                    @endif
-                                </span></p>
+                                        @if ($order->order_invoice?->status == 'paid')
+                                            <span class="badge bg-success text-white">Paid</span>
+                                        @elseif($order->order_invoice?->status == 'sent')
+                                            <span class="badge bg-primary text-white">Sent</span>
+                                        @elseif($order->order_invoice?->status == 'cancelled')
+                                            <span class="badge bg-danger text-white">Cancelled</span>
+                                        @else
+                                            <span class="badge bg-info text-white">Pending</span>
+                                        @endif
+                                    </span></p>
                             </div>
                         </div>
                     </div>
@@ -258,7 +263,7 @@
                         <div class="input-style-1 mb-4">
                             <label for="quantity">Quantity:</label>
                             <input type="text" placeholder="Enter Amount" id="quantity"
-                                class="form-control @error('quantity') is-invalid @enderror" name="quantity" readonly/>
+                                class="form-control @error('quantity') is-invalid @enderror" name="quantity" readonly />
                         </div>
                         <div class="input-style-1 mb-4">
                             <label for="note">Notes:</label>
@@ -304,9 +309,18 @@
         document.addEventListener('DOMContentLoaded', function() {
             $('#create-form').on('submit', function(e) {
                 e.preventDefault();
+
                 let formData = $(this).serialize();
                 var id = $(this).find("#order_id").val();
                 let url = "{{ route('orders.invoice.store', ':id') }}".replace(':id', id);
+
+                let submitButton = $(this).find('button[type="submit"]');
+                let originalText = submitButton.html();
+
+                
+                submitButton.prop('disabled', true).html(
+                    '<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Sending...'
+                    );
 
                 $.ajax({
                     url: url,
@@ -317,7 +331,6 @@
 
                         if (resp.success === true) {
                             toastr.success(resp.message);
-
                             clearModal('#exampleModal');
                         } else if (resp.errors) {
                             toastr.error(resp.errors[0]);
@@ -327,6 +340,9 @@
                     },
                     error: function(xhr) {
                         handleXhrErrors(xhr, '#amount-error');
+                    },
+                    complete: function() {
+                        submitButton.prop('disabled', false).html(originalText);
                     }
                 });
             });

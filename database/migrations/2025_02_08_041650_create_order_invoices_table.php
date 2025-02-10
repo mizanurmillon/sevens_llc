@@ -17,6 +17,8 @@ return new class extends Migration
             $table->string('invoice_number');
             $table->float('amount', 8, 2);
             $table->string('quantity');
+            $table->string('payment_method')->nullable();
+            $table->date('payment_date')->nullable();
             $table->text('notes')->nullable();
             $table->enum('status',['sent','paid','cancelled'])->default('sent');
             $table->timestamps();

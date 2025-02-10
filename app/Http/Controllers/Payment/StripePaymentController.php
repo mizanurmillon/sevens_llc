@@ -18,14 +18,21 @@ class StripePaymentController extends Controller
 
     public function checkout(Request $request)
     {
-        $order_id = $request->input('order_id');
-        $email = $request->input('email');
-        $product_name = $request->input('product_name');
-        $amount = $request->input('amount');
-        $quantity = $request->input('quantity');
+        // if(!auth()->check()){
+        //     return redirect()->route('login')->with('error', 'You need to login to checkout');
+        // }
+
+        // if(auth()->user()->role == 'admin'){
+        //     return redirect()->back()->with('error', 'Admin can not checkout');
+        // }
+        $order_id       = $request->input('order_id');
+        $email          = $request->input('email');
+        $product_name   = $request->input('product_name');
+        $amount         = $request->input('amount');
+        $quantity       = $request->input('quantity');
         $invoice_number = $request->input('invoice_number');
-        $invoice_id = $request->input('invoice_id');
-        
+        $invoice_id     = $request->input('invoice_id');
+
         // Do something with the data
 
         $checkoutSession = \Stripe\Checkout\Session::create([
@@ -33,7 +40,7 @@ class StripePaymentController extends Controller
             'line_items[]'         => [
                 'price_data' => [
                     'currency'     => 'USD',
-                    'unit_amount'  => $amount * 100,
+                    'unit_amount'  => $amount,
                     'product_data' => [
                         'name' => $product_name,
                     ],
@@ -42,7 +49,7 @@ class StripePaymentController extends Controller
             ],
             'customer_email'       => $email,
             'metadata'             => [
-                'order_id' => $order_id,
+                'order_id'   => $order_id,
                 'invoice_id' => $invoice_id,
             ],
 
@@ -51,32 +58,48 @@ class StripePaymentController extends Controller
             'cancel_url'           => route('stripe.cancel'),
         ]);
 
-
         return redirect($checkoutSession->url);
     }
 
-
-    public function success(Request $request) 
+    public function success(Request $request)
     {
-        $sessionId = $request->query('session_id');
-        $checkoutSession = \Stripe\Checkout\Session::retrieve($sessionId);
-        $metaData = $checkoutSession->metadata;
+        try {
+            $sessionId = $request->query('session_id');
 
-        $order_id = $metaData->order_id;
-        $invoice_id = $metaData->invoice_id;
+            // if (!$sessionId) {
+            //     return redirect()->route('payment.error')->with('error', 'Invalid session ID.');
+            // }
 
-        if ($checkoutSession->payment_status == 'paid') {
-            $order = Order::findOrFail($order_id);
-            $order->update([
-                'status' => 'paid',
-            ]);
+            $checkoutSession = \Stripe\Checkout\Session::retrieve($sessionId);
+            $metaData        = $checkoutSession->metadata;
 
-            $orderInvoice = OrderInvoice::findOrFail($invoice_id);
-            $orderInvoice->update([
-                'status' => 'paid',
-            ]);
+            $order_id   = $metaData->order_id ?? null;
+            $invoice_id = $metaData->invoice_id ?? null;
 
-            return view('stripe-payment-success.index');
+            if ($checkoutSession->payment_status === 'paid' && $order_id && $invoice_id) {
+                $order        = Order::find($order_id);
+                $orderInvoice = OrderInvoice::find($invoice_id);
+
+                if ($order) {
+                    $order->update([
+                        'status' => 'paid',
+                    ]);
+                }
+
+                if ($orderInvoice) {
+                    $orderInvoice->update([
+                        'status' => 'paid',
+                        'payment_date' => now(),
+                        'payment_method' => $checkoutSession['payment_method_types'][0],
+                    ]);
+                }
+
+                return view('stripe-payment-success.index');
+            }
+
+            // return redirect()->route('payment.failed')->with('error', 'Payment verification failed.');
+        } catch (\Exception $e) {
+            // return redirect()->route('payment.error')->with('error', 'Something went wrong: ' . $e->getMessage());
         }
     }
 

@@ -1,16 +1,17 @@
 <?php
 
-use App\Http\Controllers\Api\Auth\LoginController;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\Api\SocialAuthController;
-use App\Http\Controllers\Api\Auth\RegisterController;
 use App\Http\Controllers\Api\UserController;
-use App\Http\Controllers\Api\Web\HomePageController;
-use App\Http\Controllers\Api\Web\OrderController;
 use App\Http\Controllers\Api\ProductController;
-use App\Http\Controllers\Api\SocialMediaController;
-use App\Http\Controllers\Api\SystemSettingController;
+use App\Http\Controllers\Api\Web\OrderController;
+use App\Http\Controllers\Api\Auth\LoginController;
+use App\Http\Controllers\Api\SocialAuthController;
 use App\Http\Controllers\Api\DynamicPageController;
+use App\Http\Controllers\Api\SocialMediaController;
+use App\Http\Controllers\Api\Web\HomePageController;
+use App\Http\Controllers\Api\Auth\RegisterController;
+use App\Http\Controllers\Api\SystemSettingController;
+use App\Http\Controllers\Api\User\UserOrderController;
 
 /*
 |--------------------------------------------------------------------------
@@ -86,6 +87,17 @@ Route::group(['middleware' => ['jwt.verify']], function () {
 
     Route::controller(OrderController::class)->group(function () {
         Route::post('/place-order', 'placeOrder');
+    });
+
+    Route::group(['middleware' => ['user']], function () {
+        Route::controller(UserOrderController::class)->group(function () {
+            Route::get('/user-order/summary', 'userOrderSummary');
+            Route::get('/user-order', 'userOrder');
+            Route::get('/user-order/details/{id}', 'userOrderDetails');
+
+            Route::get('/user-order/payment', 'userOrderPayment');
+            Route::get('/payment-history/delete/{id}', 'userOrderPaymentDelete');
+        });
     });
 
 });
