@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api;
 use App\Models\User;
 use App\Traits\ApiResponse;
 use Illuminate\Http\Request;
+use App\Models\UserBillingAddress;
 use Tymon\JWTAuth\Facades\JWTAuth;
 use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Hash;
@@ -177,5 +178,46 @@ class UserController extends Controller {
         $user->save();
 
         return $this->success([], 'Password changed successfully.', 200);
+    }
+
+    //billingAddress
+    public function billingAddress(Request $request) {
+
+        $validator = Validator::make($request->all(), [
+            'name' => 'required|string|max:255',
+            'phone' => 'required|numeric',
+            'address' => 'required|string|max:255',
+            'email' => 'required|email',
+        ]);
+
+        if ($validator->fails()) {
+            return $this->error($validator->errors(), "Validation Error", 422);
+        }
+
+        $user = auth()->user();
+
+        if (!$user) {
+            return $this->error([], 'User not found', 404);
+        }
+
+        if($request->id == null) {
+            $billingAddress = new UserBillingAddress();
+            $billingAddress->user_id = $user->id;
+            $billingAddress->name = $request->name;
+            $billingAddress->phone = $request->phone;
+            $billingAddress->address = $request->address;
+            $billingAddress->email = $request->email;
+            $billingAddress->save();
+        } else {
+            $billingAddress = UserBillingAddress::find($request->id);
+            $billingAddress->name = $request->name;
+            $billingAddress->phone = $request->phone;
+            $billingAddress->address = $request->address;
+            $billingAddress->email = $request->email;
+            $billingAddress->save();
+        }
+
+
+        return $this->success($billingAddress, 'Billing address updated successfully.', 200);
     }
 }

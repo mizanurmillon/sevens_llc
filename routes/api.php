@@ -11,6 +11,7 @@ use App\Http\Controllers\Api\SocialMediaController;
 use App\Http\Controllers\Api\Web\HomePageController;
 use App\Http\Controllers\Api\Auth\RegisterController;
 use App\Http\Controllers\Api\SystemSettingController;
+use App\Http\Controllers\Api\User\ContactController;
 use App\Http\Controllers\Api\User\UserOrderController;
 
 /*
@@ -75,21 +76,21 @@ Route::controller(LoginController::class)->prefix('users/login')->group(function
 });
 
 Route::group(['middleware' => ['jwt.verify']], function () {
-
-    Route::controller(UserController::class)->prefix('users')->group(function () {
-        Route::get('/data', 'userData');
-        Route::post('/data/update', 'userUpdate');
-        Route::post('/logout', 'logoutUser');
-        Route::delete('/delete', 'deleteUser');
-
-        Route::post('/change-password', 'changePassword');
-    });
-
     Route::controller(OrderController::class)->group(function () {
         Route::post('/place-order', 'placeOrder');
     });
-
     Route::group(['middleware' => ['user']], function () {
+        
+        Route::controller(UserController::class)->prefix('users')->group(function () {
+            Route::get('/data', 'userData');
+            Route::post('/data/update', 'userUpdate');
+            Route::post('/logout', 'logoutUser');
+            Route::delete('/delete', 'deleteUser');
+            Route::post('/change-password', 'changePassword');
+    
+            Route::post('/billing-address', 'billingAddress');
+        });
+
         Route::controller(UserOrderController::class)->group(function () {
             Route::get('/user-order/summary', 'userOrderSummary');
             Route::get('/user-order', 'userOrder');
@@ -105,4 +106,8 @@ Route::group(['middleware' => ['jwt.verify']], function () {
 Route::controller(HomePageController::class)->group(function () {
     Route::get('/home', 'getHome');
     Route::get('/about-us', 'getAbout');
+});
+
+Route::controller(ContactController::class)->group(function () {
+    Route::post('/contact-us', 'contactUs');
 });

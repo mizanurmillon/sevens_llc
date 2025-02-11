@@ -65,4 +65,9 @@ class User extends Authenticatable implements JWTSubject
         ];
     }
 
+    public function billing_address()
+    {
+        return $this->hasMany(userBillingAddress::class);
+    }
+
 }

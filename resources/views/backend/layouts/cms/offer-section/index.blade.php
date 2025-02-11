@@ -53,11 +53,9 @@
                                 @enderror
                             </div>
                             <div class="input-style-1 mt-4">
-                                <label for="sub_title">Sub Title:</label>
-                                <input type="text" placeholder="Enter Title" id="sub_title"
-                                    class="form-control @error('sub_title') is-invalid @enderror" name="sub_title"
-                                    value="{{ $custom_package->sub_title ?? old('sub_title') }}" />
-                                @error('sub_title')
+                                <label for="description">Description:</label>
+                               <textarea name="description" class="form-control @error('description') is-invalid @enderror" id="description" cols="30" rows="5">{{  $custom_package->description ?? old('description') }}</textarea>
+                                @error('description')
                                     <span class="invalid-feedback" role="alert">
                                         <strong>{{ $message }}</strong>
                                     </span>
@@ -102,11 +100,9 @@
                                 @enderror
                             </div>
                             <div class="input-style-1 mt-4">
-                                <label for="sub_title">Sub Title:</label>
-                                <input type="text" placeholder="Enter Title" id="sub_title"
-                                    class="form-control @error('sub_title') is-invalid @enderror" name="sub_title"
-                                    value="{{ $stock_option->sub_title ?? old('sub_title') }}" />
-                                @error('sub_title')
+                                <label for="description">Description:</label>
+                                <textarea name="description" class="form-control @error('description') is-invalid @enderror" id="description" cols="30" rows="5">{{  $stock_option->description ?? old('description') }}</textarea>
+                                @error('description')
                                     <span class="invalid-feedback" role="alert">
                                         <strong>{{ $message }}</strong>
                                     </span>
@@ -152,11 +148,9 @@
                             </div>
 
                             <div class="input-style-1 mt-4">
-                                <label for="sub_title">Sub Title:</label>
-                                <input type="text" placeholder="Enter Title" id="sub_title"
-                                    class="form-control @error('sub_title') is-invalid @enderror" name="sub_title"
-                                    value="{{ $sustainable_choice->sub_title ?? old('sub_title') }}" />
-                                @error('sub_title')
+                                <label for="description">Description:</label>
+                                <textarea name="description" class="form-control @error('description') is-invalid @enderror" id="description" cols="30" rows="5">{{  $sustainable_choice->description ?? old('description') }}</textarea>
+                                @error('description')
                                     <span class="invalid-feedback" role="alert">
                                         <strong>{{ $message }}</strong>
                                     </span>

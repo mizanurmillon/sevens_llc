@@ -73,7 +73,7 @@ class CmsHeroSectionController extends Controller
     {
         $request->validate([
             'title' => 'required|string|max:255',
-            'sub_title' => 'nullable|string|max:255',
+            'description' => 'nullable|string',
             'image_url'  => 'nullable|image|mimes:png,jpg,jpeg,svg|max:2048',
         ]);
 
@@ -103,7 +103,7 @@ class CmsHeroSectionController extends Controller
                     'page_name' => Page::ABOUT_US->value,
                     'section_name' => Section::ABOUT_US->value,
                     'title' => $request->title,
-                    'sub_title' => $request->sub_title,
+                    'description' => $request->description,
                     'image_url' => $imageName
                 ]
             );
@@ -124,7 +124,7 @@ class CmsHeroSectionController extends Controller
     {
         $request->validate([
             'title' => 'required|string|max:255',
-            'sub_title' => 'nullable|string|max:255',
+            'description' => 'nullable|string',
             'image_url'  => 'nullable|image|mimes:png,jpg,jpeg,svg|max:2048',
         ]);
 
@@ -154,7 +154,7 @@ class CmsHeroSectionController extends Controller
                     'page_name' => Page::ABOUT_US->value,
                     'section_name' => Section::OUR_STORY->value,
                     'title' => $request->title,
-                    'sub_title' => $request->sub_title,
+                    'description' => $request->description,
                     'image_url' => $imageName
                 ]
             );
@@ -176,7 +176,7 @@ class CmsHeroSectionController extends Controller
     {
         $request->validate([
             'title' => 'required|string|max:255',
-            'sub_title' => 'nullable|string|max:255',
+            'description' => 'nullable|string',
             'image_url'  => 'nullable|image|mimes:png,jpg,jpeg,svg|max:2048',
         ]);
 
@@ -206,7 +206,7 @@ class CmsHeroSectionController extends Controller
                     'page_name' => Page::ABOUT_US->value,
                     'section_name' => Section::OUR_MISSION->value,
                     'title' => $request->title,
-                    'sub_title' => $request->sub_title,
+                    'description' => $request->description,
                     'image_url' => $imageName
                 ]
             );
@@ -227,7 +227,7 @@ class CmsHeroSectionController extends Controller
     {
         $request->validate([
             'title' => 'required|string|max:255',
-            'sub_title' => 'nullable|string|max:255',
+            'description' => 'nullable|string',
             'image_url'  => 'nullable|image|mimes:png,jpg,jpeg,svg|max:2048',
         ]);
 
@@ -257,7 +257,7 @@ class CmsHeroSectionController extends Controller
                     'page_name' => Page::ABOUT_US->value,
                     'section_name' => Section::OUR_VISION->value,
                     'title' => $request->title,
-                    'sub_title' => $request->sub_title,
+                    'description' => $request->description,
                     'image_url' => $imageName
                 ]
             );
@@ -279,7 +279,7 @@ class CmsHeroSectionController extends Controller
     {
         $request->validate([
             'title' => 'required|string|max:255',
-            'sub_title' => 'nullable|string|max:255',
+            'description' => 'nullable|string',
         ]);
 
 
@@ -293,7 +293,7 @@ class CmsHeroSectionController extends Controller
                     'page_name' => Page::ABOUT_US->value,
                     'section_name' => Section::What_WE_Offer->value,
                     'title' => $request->title,
-                    'sub_title' => $request->sub_title,
+                    'description' => $request->description,
                 ]
             );
 
@@ -356,48 +356,4 @@ class CmsHeroSectionController extends Controller
             return redirect()->back()->with('error', $e->getMessage());
         }
     }
-
-
-
-    // public function searchPersonalEvent(Request $request)
-    // {
-    //     try {
-    //         $searchEventName = $request->input('event_name');
-    //         $searchStartDate = $request->input('start_date');
-    //         $searchEndTime = $request->input('end_time');
-
-    //         $events = Event::with(['invitees:id,name,image'])
-    //             ->when($searchEventName, function ($query, $searchEventName) {
-    //                 $query->where('event_name', 'like', '%' . $searchEventName . '%');
-    //             })
-    //             ->when($searchStartDate, function ($query, $searchStartDate) {
-    //                 $query->where('start_date', 'like', '%' . $searchStartDate . '%');
-    //             })
-    //             ->when($searchEndTime, function ($query, $searchEndTime) {
-    //                 $query->where('end_time', 'like', '%' . $searchEndTime . '%');
-    //             })->where('visibility', 'personal')
-    //             ->get();
-
-
-
-    //         if ($events->isEmpty()) {
-    //             return $this->error([], 'No events found for the search term.', 404);
-    //         }
-
-    //         return $this->success(
-    //             $events,
-    //             'Successfully fetched Event list'
-    //         );
-    //     } catch (\Exception $e) {
-    //         Log::error('Error searching events: ' . $e->getMessage(), [
-    //             'stack' => $e->getTraceAsString()
-    //         ]);
-
-    //         return $this->error(
-    //             null,
-    //             'An error occurred while searching events. Please try again later.',
-    //             500
-    //         );
-    //     }
-    // }
 }

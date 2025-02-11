@@ -53,11 +53,9 @@
                             </div>
 
                             <div class="input-style-1 mt-4">
-                                <label for="sub_title">Sub Title:</label>
-                                <input type="text" placeholder="Enter Title" id="sub_title"
-                                    class="form-control @error('sub_title') is-invalid @enderror" name="sub_title"
-                                    value="{{ $our_vision->sub_title ?? old('sub_title') }}" />
-                                @error('sub_title')
+                                <label for="description">Description:</label>
+                                <textarea name="description" class="form-control @error('description') is-invalid @enderror" id="description" rows="5">{{  $our_vision->description ?? old('description') }}</textarea>
+                                @error('description')
                                     <span class="invalid-feedback" role="alert">
                                         <strong>{{ $message }}</strong>
                                     </span>

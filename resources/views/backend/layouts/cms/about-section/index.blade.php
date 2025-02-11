@@ -53,11 +53,9 @@
                             </div>
 
                             <div class="input-style-1 mt-4">
-                                <label for="sub_title">Sub Title:</label>
-                                <input type="text" placeholder="Enter Title" id="sub_title"
-                                    class="form-control @error('sub_title') is-invalid @enderror" name="sub_title"
-                                    value="{{ $about_us->sub_title ?? old('sub_title') }}" />
-                                @error('sub_title')
+                                <label for="description">Description:</label>
+                              <textarea name="description" id="description" class="form-control @error('description') is-invalid @enderror" cols="30" rows="5">{{ $about_us->description ?? old('description') }}</textarea>
+                                @error('description')
                                     <span class="invalid-feedback" role="alert">
                                         <strong>{{ $message }}</strong>
                                     </span>
@@ -92,4 +90,11 @@
 @endsection
 
 @push('script')
+<script>
+    ClassicEditor
+        .create(document.querySelector('#description'))
+        .catch(error => {
+            console.error(error);
+        });
+</script>
 @endpush
