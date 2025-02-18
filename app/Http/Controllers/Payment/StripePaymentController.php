@@ -40,9 +40,9 @@ class StripePaymentController extends Controller
             'line_items[]'         => [
                 'price_data' => [
                     'currency'     => 'USD',
-                    'unit_amount'  => $amount,
+                    'unit_amount'  => intval( $amount  * 100 ),
                     'product_data' => [
-                        'name' => $product_name,
+                        'name' => 'Invoice #' . $invoice_number . ' for ' . $product_name,
                     ],
                 ],
                 'quantity'   => $quantity,
