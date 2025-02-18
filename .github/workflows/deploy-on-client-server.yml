@@ -17,3 +17,4 @@ jobs:
           server: ftp.softvencefsd.xyz
           username: softvencefsd_mjevora@mjevora.softvencefsd.xyz
           password: "softvencefsd_mjevora"
+          
