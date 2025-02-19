@@ -18,6 +18,7 @@ return new class extends Migration
             $table->longText('description');
             $table->string('image')->nullable();
             $table->enum('status', ['active', 'inactive'])->default('active');
+            $table->enum('reverse', ['left', 'right'])->default('right');
             $table->timestamps();
         });
     }
