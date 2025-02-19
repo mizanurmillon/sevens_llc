@@ -73,6 +73,8 @@ class RegisterController extends Controller {
         if($request->hasFile('avatar')) {
             $image     = $request->file('avatar');
             $imageName = uploadImage($image, 'users');
+        }else{
+            $imageName = null;
         }
 
         try {
