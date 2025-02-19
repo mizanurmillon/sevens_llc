@@ -23,7 +23,6 @@ class HomePageController extends Controller
         }
         return $this->success($cms, 'Home Page Content fetch Successful!', 200);
     }
-
     public function getAbout()
     {
         $query = Cms::where('page_name', Page::ABOUT_US)->where('status', 'active');
@@ -35,4 +34,34 @@ class HomePageController extends Controller
         }
         return $this->success($cms, 'About Page Content fetch Successful!', 200);
     }
+
+    public function getWorks()
+    {
+        $data = Cms::where('page_name', Page::HOME)
+        ->whereIn('section_name', [
+            Section::WORKS_STEP_1,
+            Section::WORKS_STEP_2,
+            Section::WORKS_STEP_3,
+            Section::WORKS_STEP_4
+        ])
+        ->where('status', 'active')
+        ->get();
+
+        return $this->success($data, 'Work Page Content fetch Successful!', 200);
+    }
+
+    public function getProcess()
+    {
+        $data = Cms::where('page_name', Page::ABOUT_US)
+        ->whereIn('section_name', [
+            Section::PROCESS_1,
+            Section::PROCESS_2,
+            Section::PROCESS_3,
+            Section::PROCESS_FINAL
+        ])
+        ->where('status', 'active')
+        ->get();
+        return $this->success($data, 'Process Page Content fetch Successful!', 200);
+    }
+    
 }

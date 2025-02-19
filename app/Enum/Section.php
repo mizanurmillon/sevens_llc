@@ -40,10 +40,7 @@ enum Section: string
         return [
             self::HERO_SECTION->value => ['item' => 1, 'type' => 'first'],
             self::WHY_CHOOSE_US->value => ['item' => 1, 'type' => 'first'],
-            self::WORKS_STEP_1->value => ['item' => 1, 'type' => 'first'],
-            self::WORKS_STEP_2->value => ['item' => 1, 'type' => 'first'],
-            self::WORKS_STEP_3->value => ['item' => 1, 'type' => 'first'],
-            self::WORKS_STEP_4->value => ['item' => 1, 'type' => 'first'],
+           
             
         ];
     }
@@ -56,10 +53,6 @@ enum Section: string
             self::OUR_MISSION->value => ['item' => 1, 'type' => 'first'],
             self::OUR_VISION->value => ['item' => 1, 'type' => 'first'],
             self::WHY_CHOOSE_ITEMS->value => ['item' => 6, 'type' => 'get'],
-            self::PROCESS_1->value => ['item' => 1, 'type' => 'first'],
-            self::PROCESS_2->value => ['item' => 1, 'type' => 'first'],
-            self::PROCESS_3->value => ['item' => 1, 'type' => 'first'],
-            self::PROCESS_FINAL->value => ['item' => 1, 'type' => 'first'],
             self::What_WE_Offer->value => ['item' => 1, 'type' => 'first'],
             self::CUSTOM_PACKAGE->value => ['item' => 1, 'type' => 'first'],
             self::STOCK_OPTION->value => ['item' => 1, 'type' => 'first'],

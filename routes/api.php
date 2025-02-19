@@ -105,7 +105,9 @@ Route::group(['middleware' => ['jwt.verify']], function () {
 
 Route::controller(HomePageController::class)->group(function () {
     Route::get('/home', 'getHome');
+    Route::get('/our-works', 'getWorks');
     Route::get('/about-us', 'getAbout');
+    Route::get('/our-process', 'getProcess');
 });
 
 Route::controller(ContactController::class)->group(function () {
