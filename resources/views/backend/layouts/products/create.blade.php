@@ -65,6 +65,18 @@
                                     </span>
                                 @enderror
                             </div>
+                            <div class="input-style-1 mt-4">
+                                <label for="reverse">Reverse</label>
+                                <select name="reverse" class="form-control dropdown @error('reverse') is-invalid @enderror" id="reverse">
+                                    <option value="left">Left</option>
+                                    <option value="right">Right</option>
+                                </select>
+                                @error('reverse')
+                                    <span class="invalid-feedback" role="alert">
+                                        <strong>{{ $message }}</strong>
+                                    </span>
+                                @enderror
+                            </div>
 
                             <div class="input-style-1 mt-4">
                                 <label for="description">Description:</label>

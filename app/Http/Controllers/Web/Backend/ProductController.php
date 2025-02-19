@@ -79,6 +79,7 @@ class ProductController extends Controller
             $product->image = $imageName;
             $product->description = $request->description;
             $product->category_id = $request->category_id;
+            $product->reverse = $request->reverse;
             $product->save();
 
         }catch(\Exception $e){
@@ -131,6 +132,7 @@ class ProductController extends Controller
             $product->description = $request->description;
             $product->category_id = $request->category_id;
             $product->image = $imageName;
+            $product->reverse = $request->reverse;
             $product->save();
 
             return redirect()->route('admin.products.index')->with('success', 'Product updated successfully');
