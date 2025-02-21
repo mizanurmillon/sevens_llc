@@ -3,15 +3,16 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\UserController;
 use App\Http\Controllers\Api\ProductController;
+use App\Http\Controllers\Api\Web\BlogController;
 use App\Http\Controllers\Api\Web\OrderController;
 use App\Http\Controllers\Api\Auth\LoginController;
 use App\Http\Controllers\Api\SocialAuthController;
 use App\Http\Controllers\Api\DynamicPageController;
 use App\Http\Controllers\Api\SocialMediaController;
+use App\Http\Controllers\Api\User\ContactController;
 use App\Http\Controllers\Api\Web\HomePageController;
 use App\Http\Controllers\Api\Auth\RegisterController;
 use App\Http\Controllers\Api\SystemSettingController;
-use App\Http\Controllers\Api\User\ContactController;
 use App\Http\Controllers\Api\User\UserOrderController;
 
 /*
@@ -108,10 +109,16 @@ Route::controller(HomePageController::class)->group(function () {
     Route::get('/our-works', 'getWorks');
     Route::get('/about-us', 'getAbout');
     Route::get('/our-process', 'getProcess');
-
     Route::get('/what-we-offer', 'getWhatWeOffer');
 });
 
 Route::controller(ContactController::class)->group(function () {
     Route::post('/contact-us', 'contactUs');
+});
+
+//blog routes
+Route::controller(BlogController::class)->group(function () {
+    Route::get('/blog', 'getBlog');
+    Route::get('/blog/{slug}', 'getSingleBlog');
+    Route::get('/recent-blogs', 'getRecentBlogs');
 });

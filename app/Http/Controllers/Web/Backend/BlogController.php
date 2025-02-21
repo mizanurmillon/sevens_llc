@@ -34,9 +34,6 @@ class BlogController extends Controller
                 ->addColumn('created_at', function ($data) {
                     return date('M d, Y', strtotime($data->created_at));
                 })
-                ->addColumn('category_name', function ($data) {
-                    return $data->blog_category->name;
-                })
                 ->addColumn('status', function ($data) {
                     $status = ' <div class="form-check form-switch">';
                     $status .= ' <input onclick="showStatusChangeAlert(' . $data->id . ')" type="checkbox" class="form-check-input" id="customSwitch' . $data->id . '" getAreaid="' . $data->id . '" name="status"';
@@ -55,7 +52,7 @@ class BlogController extends Controller
                               <i class="bi bi-trash"></i>
                               </button>';
                 })
-                ->rawColumns(['description', 'status', 'action','image','category_name','created_at'])
+                ->rawColumns(['description', 'status', 'action','image','created_at'])
                 ->make();
         }
         return view('backend.layouts.blog.index');

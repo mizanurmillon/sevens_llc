@@ -13,8 +13,6 @@ class Blog extends Model
 
     protected $casts = [
         'id' => 'integer',
-        'user_id' => 'integer',
-        'blog_category_id' => 'integer',
     ];
 
     protected $hidden = [
@@ -22,9 +20,4 @@ class Blog extends Model
         'created_at',
         'updated_at',
     ];
-
-    public function blog_category()
-    {
-        return $this->belongsTo(BlogCategory::class);
-    }
 }

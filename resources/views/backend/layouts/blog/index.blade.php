@@ -46,8 +46,9 @@
                                 <thead>
                                     <tr>
                                         <th>#</th>
+                                        <th>Author</th>
+                                        <th>Subject</th>
                                         <th>Title</th>
-                                        <th>Category</th>
                                         <th>Created Date</th>
                                         <th>Description</th>
                                         <th>Image</th>
@@ -113,14 +114,20 @@
                             searchable: false
                         },
                         {
-                            data: 'title',
-                            name: 'title',
+                            data: 'author_name',
+                            name: 'author_name',
                             orderable: true,
                             searchable: true
                         },
                         {
-                            data: 'category_name',
-                            name: 'category_name',
+                            data: 'subject',
+                            name: 'subject',
+                            orderable: true,
+                            searchable: true
+                        },
+                        {
+                            data: 'title',
+                            name: 'title',
                             orderable: true,
                             searchable: true
                         },
