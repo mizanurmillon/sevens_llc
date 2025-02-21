@@ -137,7 +137,7 @@
                         <span class="menu-arrow"></span>
                     </span>
                     <div class="menu-sub menu-sub-accordion">
-                        <div class="menu-item">
+                        {{-- <div class="menu-item">
                             <a href="{{ route('admin.blog.categories.index') }}"
                                 class="menu-link {{ request()->routeIs(['admin.blog.categories.*']) ? 'active show' : '' }}">
                                 <span class="menu-bullet">
@@ -145,7 +145,7 @@
                                 </span>
                                 <span class="menu-title">Blog Category</span>
                             </a>
-                        </div>
+                        </div> --}}
                         <div class="menu-item">
                             <a href="{{ route('admin.blogs.index') }}"
                                 class="menu-link {{ request()->routeIs(['admin.blogs.*']) ? 'active show' : '' }}">

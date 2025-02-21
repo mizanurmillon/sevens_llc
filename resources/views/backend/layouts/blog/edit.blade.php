@@ -40,27 +40,34 @@
                         <form method="POST" action="{{ route('admin.blogs.update', $data->id) }}" enctype="multipart/form-data">
                             @csrf
                             <div class="input-style-1 mt-4">
+                                <label for="author_name">Author Name:</label>
+                                <input type="text" placeholder="Enter Author Name" id="author_name"
+                                    class="form-control @error('author_name') is-invalid @enderror" name="author_name"
+                                    value="{{ $data->author_name ?? old('author_name') }}" />
+                                @error('author_name')
+                                    <span class="invalid-feedback" role="alert">
+                                        <strong>{{ $message }}</strong>
+                                    </span>
+                                @enderror
+                            </div>
+                            <div class="input-style-1 mt-4">
+                                <label for="subject">Subject:</label>
+                                <input type="text" placeholder="Enter Subject" id="subject"
+                                    class="form-control @error('subject') is-invalid @enderror" name="subject"
+                                    value="{{ $data->subject ?? old('subject') }}" />
+                                @error('subject')
+                                    <span class="invalid-feedback" role="alert">
+                                        <strong>{{ $message }}</strong>
+                                    </span>
+                                @enderror
+                            </div>
+                            <div class="input-style-1 mt-4">
                                 <label for="title">Title:</label>
                                 <input type="text" placeholder="Enter Title" id="title"
                                     class="form-control @error('title') is-invalid @enderror" name="title"
                                     value="{{ $data->title ?? old('title') }}" />
                                 @error('title')
                                     <span class="invalid-feedback" role="alert">
-                                        <strong>{{ $message }}</strong>
-                                    </span>
-                                @enderror
-                            </div>
-
-                            <div class="input-style-1 mt-4">
-                                <label for="blog_category_id">Category:</label>
-                                <select name="blog_category_id" class="form-control dropdown @error('blog_category_id') is-invalid @enderror" id="blog_category_id">
-                                    <option value="">Select Category</option>
-                                    @foreach ($categories as $category)
-                                        <option value="{{ $category->id }}" {{ $category->id == $data->blog_category_id ? 'selected' : '' }}>{{ $category->name }}</option>
-                                    @endforeach
-                                </select>
-                                @error('blog_category_id')
-                                    <span class="text-danger" role="alert">
                                         <strong>{{ $message }}</strong>
                                     </span>
                                 @enderror

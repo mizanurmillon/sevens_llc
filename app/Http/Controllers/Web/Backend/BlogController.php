@@ -67,10 +67,11 @@ class BlogController extends Controller
     public function store(Request $request)
     {
         $request->validate([
+            'author_name' => 'required',
+            'subject' => 'required',
             'title' => 'required',
             'description' => 'required',
             'image' => 'required|image|mimes:jpeg,png,jpg,gif|max:3080',
-            'blog_category_id' => 'required',
         ]);
 
         if ($request->hasFile('image')) {
@@ -80,12 +81,12 @@ class BlogController extends Controller
         
         try{
             $data = new Blog();
-            $data->user_id = auth()->user()->id;
+            $data->author_name = $request->author_name;
+            $data->subject = $request->subject;
             $data->title = $request->title;
             $data->slug = Str::slug($request->title);
             $data->description = $request->description;
             $data->image = $imageName;
-            $data->blog_category_id = $request->blog_category_id;
             $data->save();
         }catch(\Exception $e){
             return redirect()->back()->with('t-error', $e->getMessage());
@@ -96,16 +97,16 @@ class BlogController extends Controller
     public function edit($id)
     {
         $data = Blog::find($id);
-        $categories = BlogCategory::where('status', 'active')->get();
-        return view('backend.layouts.blog.edit', compact('data', 'categories'));
+        return view('backend.layouts.blog.edit', compact('data'));
     }
 
     public function update(Request $request, $id)
     {
         $request->validate([
+            'author_name' => 'required',
+            'subject' => 'required',
             'title' => 'required|string|max:255',
             'description' => 'nullable|string',
-            'blog_category_id' => 'required',
             'image' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:3080',
         ]);
 
@@ -128,11 +129,11 @@ class BlogController extends Controller
             $imageName = $data->image;
 
         }
-
+        $data->author_name = $request->author_name;
+        $data->subject = $request->subject;
         $data->title = $request->title;
         $data->slug = Str::slug($request->title);
         $data->description = $request->description;
-        $data->blog_category_id = $request->blog_category_id;
         $data->image = $imageName;
         $data->save();
 
