@@ -108,6 +108,8 @@ Route::controller(HomePageController::class)->group(function () {
     Route::get('/our-works', 'getWorks');
     Route::get('/about-us', 'getAbout');
     Route::get('/our-process', 'getProcess');
+
+    Route::get('/what-we-offer', 'getWhatWeOffer');
 });
 
 Route::controller(ContactController::class)->group(function () {

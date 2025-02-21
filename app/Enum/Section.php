@@ -28,7 +28,7 @@ enum Section: string
 
     case OUR_VISION = 'OUR_VISION';
 
-    case What_WE_Offer = 'What_WE_Offer';
+   
 
 
     case CUSTOM_PACKAGE = 'custom_package';
@@ -53,10 +53,6 @@ enum Section: string
             self::OUR_MISSION->value => ['item' => 1, 'type' => 'first'],
             self::OUR_VISION->value => ['item' => 1, 'type' => 'first'],
             self::WHY_CHOOSE_ITEMS->value => ['item' => 6, 'type' => 'get'],
-            self::What_WE_Offer->value => ['item' => 1, 'type' => 'first'],
-            self::CUSTOM_PACKAGE->value => ['item' => 1, 'type' => 'first'],
-            self::STOCK_OPTION->value => ['item' => 1, 'type' => 'first'],
-            self::SUSTAINABLE_CHOICE->value => ['item' => 1, 'type' => 'first'],
         ];
     }
 }

@@ -63,5 +63,19 @@ class HomePageController extends Controller
         ->get();
         return $this->success($data, 'Process Page Content fetch Successful!', 200);
     }
+
+    public function getWhatWeOffer()
+    {
+        $data = Cms::where('page_name', Page::ABOUT_US)
+        ->whereIn('section_name', [
+            Section::CUSTOM_PACKAGE,
+            Section::STOCK_OPTION,
+            Section::SUSTAINABLE_CHOICE,
+        ])
+        ->where('status', 'active')
+        ->get();
+
+        return $this->success($data, 'What We Offer Page Content fetch Successful!', 200);
+    }
     
 }
