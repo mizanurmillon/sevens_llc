@@ -55,7 +55,7 @@ class UserController extends Controller {
             return $this->error($validator->errors(), "Validation Error", 422);
         }
 
-        try {
+        try { 
             // Find the user by ID
             $user = auth()->user();
 
@@ -187,6 +187,10 @@ class UserController extends Controller {
             'name' => 'required|string|max:255',
             'phone' => 'required|numeric',
             'address' => 'required|string|max:255',
+            'country' => 'required|string|max:255',
+            'city' => 'required|string|max:255',
+            'state' => 'required|string|max:255',
+            'zip' => 'required|string|max:255',
             'email' => 'required|email',
         ]);
 
@@ -206,6 +210,10 @@ class UserController extends Controller {
             $billingAddress->name = $request->name;
             $billingAddress->phone = $request->phone;
             $billingAddress->address = $request->address;
+            $billingAddress->country = $request->country;
+            $billingAddress->city = $request->city;
+            $billingAddress->state = $request->state;
+            $billingAddress->zip = $request->zip;
             $billingAddress->email = $request->email;
             $billingAddress->save();
         } else {
@@ -213,6 +221,10 @@ class UserController extends Controller {
             $billingAddress->name = $request->name;
             $billingAddress->phone = $request->phone;
             $billingAddress->address = $request->address;
+            $billingAddress->country = $request->country;
+            $billingAddress->city = $request->city;
+            $billingAddress->state = $request->state;
+            $billingAddress->zip = $request->zip;
             $billingAddress->email = $request->email;
             $billingAddress->save();
         }
