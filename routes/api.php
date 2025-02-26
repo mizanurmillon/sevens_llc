@@ -10,6 +10,7 @@ use App\Http\Controllers\Api\SocialAuthController;
 use App\Http\Controllers\Api\DynamicPageController;
 use App\Http\Controllers\Api\SocialMediaController;
 use App\Http\Controllers\Api\User\ContactController;
+use App\Http\Controllers\Api\Web\CategoryController;
 use App\Http\Controllers\Api\Web\HomePageController;
 use App\Http\Controllers\Api\Auth\RegisterController;
 use App\Http\Controllers\Api\SystemSettingController;
@@ -128,4 +129,8 @@ Route::controller(BlogController::class)->group(function () {
     Route::get('/blog', 'getBlog');
     Route::get('/blog/{slug}', 'getSingleBlog');
     Route::get('/recent-blogs', 'getRecentBlogs');
+});
+
+Route::controller(CategoryController::class)->group(function () {
+    Route::get('/categories', 'getCategories');
 });
