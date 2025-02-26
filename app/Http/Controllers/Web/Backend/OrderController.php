@@ -183,6 +183,7 @@ class OrderController extends Controller
         $data->order_id = $order->id;
         $data->invoice_number = uniqid();
         $data->amount = $request->amount;
+        $data->total_amount = $request->amount * $order->quantity;
         $data->quantity = $order->quantity;
         $data->notes = $request->notes;
         $data->save();

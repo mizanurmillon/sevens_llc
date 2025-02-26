@@ -16,6 +16,7 @@ return new class extends Migration
             $table->foreignId('order_id')->constrained('orders')->onDelete('cascade');
             $table->string('invoice_number');
             $table->float('amount', 8, 2);
+            $table->float('total_amount', 8, 2);
             $table->string('quantity');
             $table->string('payment_method')->nullable();
             $table->date('payment_date')->nullable();

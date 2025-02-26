@@ -200,12 +200,14 @@
                             <div>
                                 <p class="p-0 m-0 font-bold"
                                     style="font-size: 1.2rem; font-weight: bold; color: rgb(11 12 247) !important">
-                                    {{ $order->company_name }}</p>
-                                <p class="p-0 m-0">Full Name: <span class="text-muted">{{ $order->full_name }}</span>
+                                    {{ $order->shipping_company_name }}</p>
+                                <p class="p-0 m-0">Full Name: <span class="text-muted">{{ $order->shipping_user_f_name }} {{ $order->shipping_user_l_name }}</span>
                                 </p>
-                                <p class="p-0 m-0">Phone: <span class="text-muted">{{ $order->phone }} </span> </p>
-                                <p class="p-0 m-0">Email: <span class="text-muted">{{ $order->email }}</span></p>
-                                <p class="p-0 m-0">Address: <span class="text-muted">{{ $order->address }}</span></p>
+                                <p class="p-0 m-0">Phone: <span class="text-muted">{{ $order->shipping_phone }} </span> </p>
+                                <p class="p-0 m-0">Email: <span class="text-muted">{{ $order->shipping_email }}</span></p>
+                                <p class="p-0 m-0">Country: <span class="text-muted">{{ $order->country }}</span></p>
+                                <p class="p-0 m-0">State: <span class="text-muted">{{ $order->state }}</span></p>
+                                <p class="p-0 m-0">Zipcode: <span class="text-muted">{{ $order->zip }}</span></p>
                             </div>
                         </div>
                     </div>
@@ -220,9 +222,10 @@
                                         class="text-muted">{{ $order->order_invoice?->invoice_number ?? 'N/A' }}</span>
                                 </p>
                                 <p class="p-0 m-0">Amount: <span
-                                        class="text-muted">{{ $order->order_invoice?->amount ?? 'N/A' }} </span> </p>
+                                        class="text-muted">${{ $order->order_invoice?->amount }}@if($order->order_invoice?->amount != null ) per unit @endif</span> </p>
                                 <p class="p-0 m-0">Quantity: <span
                                         class="text-muted">{{ $order->order_invoice?->quantity ?? 'N/A' }}</span></p>
+                                <p class="p-0 m-0">Total Amount: <span class="text-muted">${{ $order->order_invoice?->total_amount ?? 'N/A' }}</span> </p>
                                 <p class="p-0 m-0">Status: <span class="text-muted">
                                         @if ($order->order_invoice?->status == 'paid')
                                             <span class="badge bg-success text-white">Paid</span>
@@ -254,7 +257,7 @@
                     @csrf
                     <div class="modal-body">
                         <div class="input-style-1 mb-4">
-                            <label for="amount">Amount:</label>
+                            <label for="amount">Amount (per unit):</label>
                             <input type="text" placeholder="Enter Amount" id="amount"
                                 class="form-control @error('amount') is-invalid @enderror" name="amount"
                                 value="{{ old('amount') }}" />

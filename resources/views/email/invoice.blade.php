@@ -84,8 +84,10 @@
 
         <div class="details">
             <p><strong>Invoice Number:</strong> {{ $data->invoice_number }}</p>
-            <p><strong>Amount:</strong> ${{ $data->amount }}</p>
+            <p><strong>Amount:</strong> ${{ $data->amount }} per unit</p>
             <p><strong>Quantity:</strong> {{ $data->quantity }}</p>
+            <hr>
+            <p><strong>Total Amount:</strong> {{ $data->amount * $data->quantity }}</p>
         </div>
 
         <a href="{{ route('stripe.checkout', [
