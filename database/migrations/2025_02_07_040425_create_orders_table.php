@@ -37,7 +37,11 @@ return new class extends Migration
             $table->boolean('label')->default(false);
             $table->integer('quantity');
             $table->boolean('reoccurring')->default(false);
-            $table->text('address');
+            $table->string('shipping_user_f_name')->nullable();
+            $table->string('shipping_user_l_name')->nullable();
+            $table->string('shipping_phone')->nullable();
+            $table->string('shipping_email')->nullable();
+            $table->string('shipping_company_name')->nullable();
             $table->string('country');
             $table->string('city');
             $table->string('state');
