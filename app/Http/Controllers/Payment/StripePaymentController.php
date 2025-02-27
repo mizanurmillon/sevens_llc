@@ -18,13 +18,13 @@ class StripePaymentController extends Controller
 
     public function checkout(Request $request)
     {
-        if(!auth()->check()){
-            return redirect()->route('login')->with('error', 'You need to login to checkout');
-        }
+        // if(!auth()->check()){
+        //     return redirect()->route('login')->with('error', 'You need to login to checkout');
+        // }
 
-        if(auth()->user()->role == 'admin'){
-            return redirect()->back()->with('error', 'Admin can not checkout');
-        }
+        // if(auth()->user()->role == 'admin'){
+        //     return redirect()->back()->with('error', 'Admin can not checkout');
+        // }
         $order_id       = $request->input('order_id');
         $email          = $request->input('email');
         $product_name   = $request->input('product_name');

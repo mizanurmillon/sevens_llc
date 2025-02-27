@@ -91,8 +91,10 @@
 
                                 @if ($order->status == 'pending')
                                     <button type="button" class="btn btn-primary send-invoice" data-bs-toggle="modal"
-                                        data-bs-target="#exampleModal" data-id="{{ $order->id }}">Invoice Sent</button>
-                                @endif
+                                        data-bs-target="#exampleModal" data-id="{{ $order->id }}"
+                                        @if (optional($order->order_invoice)->status == 'sent') disabled @else active @endif>
+                                        Invoice Sent
+                                    </button @endif
                             </span>
                         </h4>
                         <p class="p-0 m-0">Product Category: <span
@@ -150,14 +152,14 @@
                                 @if ($order->logo_included == 1)
                                     <a href="{{ asset($order->logo) }}" target="_blank" download><img
                                             src="{{ asset($order->logo ?? 'backend/images/placeholder/image_placeholder.png') }}"
-                                            alt="" style="width: 50; height: 50;"></a>
+                                            alt="" style="width: 50px; height: 50px;"></a>
                                 @endif
 
                             </span></p><br>
 
                         <p class="p-0 m-0">Design Image: <span class="text-muted">
                                 <img src="{{ asset($order->image ?? 'backend/images/placeholder/image_placeholder.png') }}"
-                                    alt="" style="width: 50; height: 50;">
+                                    alt="" style="width: 100px; height: 100px;">
                         </p>
                     </div>
                 </div>
@@ -195,16 +197,35 @@
                 <br>
                 <div class="card">
                     <div class="card-body">
+                        <h4 class="card-title" style="color: rgb(11 123 247) !important">Contact Information</h4>
+                        <div class="items-center mb-4">
+                            <div>
+                                <p class="p-0 m-0 font-bold" style="font-size: 1.2rem; font-weight: bold;">
+                                    {{ $order->full_name ?? 'N/A' }}
+                                </p>
+                                <p class="p-0 m-0">Email: <span class="text-muted">{{ $order->email ?? 'N/A' }}</span>
+                                </p>
+                                <p class="p-0 m-0">Phone: <span class="text-muted">{{ $order->phone ?? 'N/A' }}</span>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <br>
+                <div class="card">
+                    <div class="card-body">
                         <h4 class="card-title" style="color: rgb(11 123 247) !important">Shipping Information</h4>
                         <div class="items-center mb-4">
                             <div>
-                                <p class="p-0 m-0 font-bold"
-                                    style="font-size: 1.2rem; font-weight: bold; color: rgb(11 12 247) !important">
+                                <p class="p-0 m-0 font-bold" style="font-size: 1.2rem; font-weight: bold;">
                                     {{ $order->shipping_company_name }}</p>
-                                <p class="p-0 m-0">Full Name: <span class="text-muted">{{ $order->shipping_user_f_name }} {{ $order->shipping_user_l_name }}</span>
+                                <p class="p-0 m-0">Full Name: <span class="text-muted">{{ $order->shipping_user_f_name }}
+                                        {{ $order->shipping_user_l_name }}</span>
                                 </p>
-                                <p class="p-0 m-0">Phone: <span class="text-muted">{{ $order->shipping_phone }} </span> </p>
-                                <p class="p-0 m-0">Email: <span class="text-muted">{{ $order->shipping_email }}</span></p>
+                                <p class="p-0 m-0">Phone: <span class="text-muted">{{ $order->shipping_phone }} </span>
+                                </p>
+                                <p class="p-0 m-0">Email: <span class="text-muted">{{ $order->shipping_email }}</span>
+                                </p>
                                 <p class="p-0 m-0">Country: <span class="text-muted">{{ $order->country }}</span></p>
                                 <p class="p-0 m-0">State: <span class="text-muted">{{ $order->state }}</span></p>
                                 <p class="p-0 m-0">Zipcode: <span class="text-muted">{{ $order->zip }}</span></p>
@@ -221,11 +242,16 @@
                                 <p class="p-0 m-0">Invoice Number: <span
                                         class="text-muted">{{ $order->order_invoice?->invoice_number ?? 'N/A' }}</span>
                                 </p>
-                                <p class="p-0 m-0">Amount: <span
-                                        class="text-muted">${{ $order->order_invoice?->amount }}@if($order->order_invoice?->amount != null ) per unit @endif</span> </p>
+                                <p class="p-0 m-0">Amount: <span class="text-muted">${{ $order->order_invoice?->amount }}
+                                        @if ($order->order_invoice?->amount != null)
+                                            per unit
+                                        @endif
+                                    </span> </p>
                                 <p class="p-0 m-0">Quantity: <span
                                         class="text-muted">{{ $order->order_invoice?->quantity ?? 'N/A' }}</span></p>
-                                <p class="p-0 m-0">Total Amount: <span class="text-muted">${{ $order->order_invoice?->total_amount ?? 'N/A' }}</span> </p>
+                                <p class="p-0 m-0">Total Amount: <span
+                                        class="text-muted">${{ $order->order_invoice?->total_amount ?? 'N/A' }}</span>
+                                </p>
                                 <p class="p-0 m-0">Status: <span class="text-muted">
                                         @if ($order->order_invoice?->status == 'paid')
                                             <span class="badge bg-success text-white">Paid</span>
@@ -320,10 +346,10 @@
                 let submitButton = $(this).find('button[type="submit"]');
                 let originalText = submitButton.html();
 
-                
+
                 submitButton.prop('disabled', true).html(
                     '<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Sending...'
-                    );
+                );
 
                 $.ajax({
                     url: url,
