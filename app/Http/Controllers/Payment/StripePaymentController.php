@@ -18,13 +18,13 @@ class StripePaymentController extends Controller
 
     public function checkout(Request $request)
     {
-        // if(!auth()->check()){
-        //     return redirect()->route('login')->with('error', 'You need to login to checkout');
-        // }
+        if(!auth()->check()){
+            return redirect()->route('login')->with('error', 'You need to login to checkout');
+        }
 
-        // if(auth()->user()->role == 'admin'){
-        //     return redirect()->back()->with('error', 'Admin can not checkout');
-        // }
+        if(auth()->user()->role == 'admin'){
+            return redirect()->back()->with('error', 'Admin can not checkout');
+        }
         $order_id       = $request->input('order_id');
         $email          = $request->input('email');
         $product_name   = $request->input('product_name');
@@ -66,9 +66,9 @@ class StripePaymentController extends Controller
         try {
             $sessionId = $request->query('session_id');
 
-            // if (!$sessionId) {
-            //     return redirect()->route('payment.error')->with('error', 'Invalid session ID.');
-            // }
+            if (!$sessionId) {
+                return redirect()->back()->with('error', 'Invalid session ID.');
+            }
 
             $checkoutSession = \Stripe\Checkout\Session::retrieve($sessionId);
             $metaData        = $checkoutSession->metadata;
@@ -97,9 +97,9 @@ class StripePaymentController extends Controller
                 return view('stripe-payment-success.index');
             }
 
-            // return redirect()->route('payment.failed')->with('error', 'Payment verification failed.');
+            return redirect()->back()->with('error', 'Payment verification failed.');
         } catch (\Exception $e) {
-            // return redirect()->route('payment.error')->with('error', 'Something went wrong: ' . $e->getMessage());
+            return redirect()->back()->with('error', 'Something went wrong: ' . $e->getMessage());
         }
     }
 
