@@ -18,13 +18,7 @@ class StripePaymentController extends Controller
 
     public function checkout(Request $request)
     {
-        // if(!auth()->check()){
-        //     return redirect()->route('login')->with('error', 'You need to login to checkout');
-        // }
-
-        // if(auth()->user()->role == 'admin'){
-        //     return redirect()->back()->with('error', 'Admin can not checkout');
-        // }
+        
         $order_id       = $request->input('order_id');
         $email          = $request->input('email');
         $product_name   = $request->input('product_name');
@@ -67,7 +61,7 @@ class StripePaymentController extends Controller
             $sessionId = $request->query('session_id');
 
             if (!$sessionId) {
-                return redirect()->back()->with('error', 'Invalid session ID.');
+                return redirect()->to('https://seven-llc.vercel.app');
             }
 
             $checkoutSession = \Stripe\Checkout\Session::retrieve($sessionId);
@@ -94,10 +88,10 @@ class StripePaymentController extends Controller
                     ]);
                 }
 
-                return view('stripe-payment-success.index');
+                return redirect()->to('https://seven-llc.vercel.app');
             }
 
-            return redirect()->back()->with('error', 'Payment verification failed.');
+            return redirect()->to('https://seven-llc.vercel.app');
         } catch (\Exception $e) {
             return redirect()->back()->with('error', 'Something went wrong: ' . $e->getMessage());
         }
@@ -105,6 +99,6 @@ class StripePaymentController extends Controller
 
     public function cancel()
     {
-        return view('stripe-payment-cencel.index');
+        return redirect()->to('https://seven-llc.vercel.app');
     }
 }
