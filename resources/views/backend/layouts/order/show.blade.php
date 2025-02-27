@@ -94,7 +94,8 @@
                                         data-bs-target="#exampleModal" data-id="{{ $order->id }}"
                                         @if (optional($order->order_invoice)->status == 'sent') disabled @else active @endif>
                                         Invoice Sent
-                                    </button @endif
+                                    </button>
+                                @endif
                             </span>
                         </h4>
                         <p class="p-0 m-0">Product Category: <span
@@ -356,11 +357,12 @@
                     method: 'POST',
                     data: formData,
                     success: function(resp) {
-                        $('#data-table').DataTable().ajax.reload();
-
                         if (resp.success === true) {
                             toastr.success(resp.message);
                             clearModal('#exampleModal');
+                            setTimeout(function() {
+                                location.reload();
+                            }, 3000);
                         } else if (resp.errors) {
                             toastr.error(resp.errors[0]);
                         } else {

@@ -16,6 +16,7 @@ use App\Http\Controllers\Api\Auth\RegisterController;
 use App\Http\Controllers\Api\SystemSettingController;
 use App\Http\Controllers\Api\User\UserOrderController;
 use App\Http\Controllers\Api\Web\BillingAddressController;
+use App\Http\Controllers\Api\Web\SubscribeController;
 
 /*
 |--------------------------------------------------------------------------
@@ -133,4 +134,8 @@ Route::controller(BlogController::class)->group(function () {
 
 Route::controller(CategoryController::class)->group(function () {
     Route::get('/categories', 'getCategories');
+});
+
+Route::controller(SubscribeController::class)->group(function () {
+    Route::post('/subscribe', 'subscribe');
 });
