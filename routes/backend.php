@@ -5,13 +5,14 @@ use App\Http\Controllers\Web\Backend\BlogController;
 use App\Http\Controllers\Web\Backend\OrderController;
 use App\Http\Controllers\Web\Backend\ProductController;
 use App\Http\Controllers\Web\Backend\CategoryController;
+use App\Http\Controllers\Web\Backend\ContactUsController;
 use App\Http\Controllers\Web\Backend\DashboardController;
 use App\Http\Controllers\Web\Backend\WhyChooseController;
 use App\Http\Controllers\Web\Backend\OurProcessController;
 use App\Http\Controllers\Web\Backend\BlogCategoryController;
 use App\Http\Controllers\Web\Backend\CmsHeroSectionController;
-use App\Http\Controllers\Web\Backend\CmsWorkSectionController;
 use App\Http\Controllers\Web\Backend\CmsWhatWeOfferController;
+use App\Http\Controllers\Web\Backend\CmsWorkSectionController;
 
 Route::get('/dashboard', [DashboardController::class, 'index'])->name('admin.dashboard');
 
@@ -129,6 +130,11 @@ Route::controller(OrderController::class)->group(function () {
 
     Route::get('/order/invoice/{id}', 'invoice')->name('orders.invoice');
     Route::post('/order/invoice/store/{id}', 'store')->name('orders.invoice.store');
+});
+
+//contacts Routes
+Route::controller(ContactUsController::class)->group(function () {
+    Route::get('/contact-us', 'index')->name('admin.contacts.index');
 });
 
    
