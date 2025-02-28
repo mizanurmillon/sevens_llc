@@ -1,10 +1,9 @@
 <?php
-
 namespace App\Http\Controllers\Web\Backend;
 
+use App\Http\Controllers\Controller;
 use App\Models\ContactUs;
 use Illuminate\Http\Request;
-use App\Http\Controllers\Controller;
 use Yajra\DataTables\Facades\DataTables;
 
 class ContactUsController extends Controller
@@ -13,7 +12,7 @@ class ContactUsController extends Controller
     {
         if ($request->ajax()) {
             $data = ContactUs::latest()->get();
-            if (!empty($request->input('search.value'))) {
+            if (! empty($request->input('search.value'))) {
                 $searchTerm = $request->input('search.value');
                 $data->where('title', 'LIKE', "%$searchTerm%");
             }
@@ -25,16 +24,43 @@ class ContactUsController extends Controller
                     return '<p>' . $short_message . '</p>';
                 })
                 ->addColumn('action', function ($data) {
-                    return ' <a href="" type="button" class="btn btn-primary text-white btn-sm" title="Edit">
-                              <i class="bi bi-eye"></i>
-                              </a> 
-                              <button type="button" class="btn btn-danger btn-sm" title="Delete" onclick="showDeleteConfirm(' . $data->id . ')">
-                              <i class="bi bi-trash"></i>
-                              </button>';
+                    return '
+                     <button type="button" data-id="' . $data->id . '" class="view btn btn-primary text-white btn-sm" title="view"> <i class="bi bi-eye"></i></button>
+
+                    <button type="button" class="btn btn-danger btn-sm" title="Delete" onclick="showDeleteConfirm(' . $data->id . ')">
+                    <i class="bi bi-trash"></i>
+                    </button>';
                 })
                 ->rawColumns(['message', 'action'])
                 ->make();
         }
         return view('backend.layouts.contact-us.index');
+    }
+
+    public function destroy($id)
+    {
+        $data = ContactUs::find($id);
+        $data->delete();
+        return response()->json([
+            'success' => true,
+            'message' => 'Contact Us deleted successfully!',
+        ]);
+    }
+
+    public function show($id)
+    {
+        $data = ContactUs::find($id);
+        
+        if (empty($data)) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Item not found.',
+            ], 404);
+        }
+
+        return response()->json([
+            'success' => true,
+            'data' => $data,
+        ]);
     }
 }

@@ -135,6 +135,8 @@ Route::controller(OrderController::class)->group(function () {
 //contacts Routes
 Route::controller(ContactUsController::class)->group(function () {
     Route::get('/contact-us', 'index')->name('admin.contacts.index');
+    Route::delete('/contact-us/destroy/{id}', 'destroy')->name('admin.contacts.delete');
+    Route::get('/contact-us/show/{id}', 'show')->name('admin.contacts.view');
 });
 
    

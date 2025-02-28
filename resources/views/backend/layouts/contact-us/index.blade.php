@@ -1,7 +1,49 @@
 @extends('backend.app')
 
 @section('title', 'Contact List & Message')
+@push('style')
+    <style>
+        /* Modal Background Blur Effect */
+        .modal-content {
+            border-radius: 10px;
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+            background: #fff;
+        }
+        /* Close Button */
+        .btn-close {
+            color: white;
+            opacity: 1;
+        }
 
+        /* Modal Body */
+        .modal-body {
+            padding: 20px;
+            background: #f9f9f9;
+            border-bottom-left-radius: 10px;
+            border-bottom-right-radius: 10px;
+        }
+
+        /* Contact Details */
+        #contactDetailsContent p {
+            font-size: 16px;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        /* Highlight Strong Text */
+        #contactDetailsContent p strong {
+            color: #007bff;
+        }
+
+        /* Responsive */
+        @media (max-width: 576px) {
+            .modal-content {
+                width: 95%;
+                margin: auto;
+            }
+        }
+    </style>
+@endpush
 @section('content')
     <!--begin::Toolbar-->
     <div class="toolbar" id="kt_toolbar">
@@ -56,6 +98,21 @@
                             </table>
                         </div>
                     </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {{--  view Modal  --}}
+    <div class="modal fade" id="editModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h1 class="modal-title fs-5" id="exampleModalLabel">Contacts Massage</h1>
+                    </h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body" id="edit-category">
+                    <div id="contactDetailsContent"></div>
                 </div>
             </div>
         </div>
@@ -126,16 +183,16 @@
                             searchable: true
                         },
                         {
-                            data : 'phone',
-                            name : 'phone',
-                            orderable : true,
-                            searchable : true
+                            data: 'phone',
+                            name: 'phone',
+                            orderable: true,
+                            searchable: true
                         },
                         {
-                            data : 'message',
-                            name : 'message',
-                            orderable : false,
-                            searchable : false
+                            data: 'message',
+                            name: 'message',
+                            orderable: false,
+                            searchable: false
                         },
                         {
                             data: 'action',
@@ -152,6 +209,40 @@
                 });
             }
         });
+        //edit category
+        $('body').on('click', '.view', function() {
+            var id = $(this).data('id');
+            var url = "{{ route('admin.contacts.view', ':id') }}".replace(':id', id);
+
+            $.ajax({
+                url: url,
+                type: 'GET',
+                success: function(response) {
+                    if (response.success) {
+                        // Fill the modal with fetched data
+                        let details = `
+                <div class="row">
+                    <div class="col-md-12">
+                        <p><strong>Name:</strong> ${response.data.name}</p>
+                        <p><strong>Email:</strong> ${response.data.email}</p>
+                        <p><strong>Phone:</strong> ${response.data.phone}</p>
+                        <p><strong>Business Name:</strong> ${response.data.business_name}</p>
+                        <p><strong>Message:</strong> ${response.data.message}</p>
+                    </div>
+                </div>`;
+                        $('#contactDetailsContent').html(details);
+                        $('#edit-category').append(
+                            '<input type="hidden" id="category_id" name="id" value="' + response
+                            .data.id + '">'
+                        );
+                        $('#editModal').modal('show');
+                    } else {
+                        toastr.error('Something went wrong. Try again later.');
+                    }
+                },
+            });
+        });
+
         // delete Confirm
         function showDeleteConfirm(id) {
             event.preventDefault();
@@ -171,7 +262,7 @@
         }
         // Delete Button
         function deleteItem(id) {
-            let url = "{{ route('admin.blogs.delete', ':id') }}";
+            let url = "{{ route('admin.contacts.delete', ':id') }}";
             let csrfToken = '{{ csrf_token() }}';
             $.ajax({
                 type: "DELETE",
