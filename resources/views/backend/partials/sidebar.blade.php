@@ -50,10 +50,14 @@
                         href="{{ route('admin.contacts.index') }}">
                         <span class="menu-icon">
                             <i class="ki-duotone ki-element-11 fs-2">
-                                <span class="path1"></span>
-                                <span class="path2"></span>
-                                <span class="path3"></span>
-                                <span class="path4"></span>
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" width="24" height="24" stroke-width="2">
+                                    <path d="M20 6v12a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2z"></path>
+                                    <path d="M10 16h6"></path>
+                                    <path d="M13 11m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"></path>
+                                    <path d="M4 8h3"></path>
+                                    <path d="M4 12h3"></path>
+                                    <path d="M4 16h3"></path>
+                                  </svg>
                             </i>
                         </span>
                         <span class="menu-title">Contacts</span>
