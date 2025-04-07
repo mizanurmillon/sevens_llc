@@ -71,7 +71,7 @@ class BlogController extends Controller
             'subject' => 'required',
             'title' => 'required',
             'description' => 'required',
-            'image' => 'required|image|mimes:jpeg,png,jpg,gif|max:3080',
+            'image' => 'required|image|mimes:jpeg,png,jpg,gif,svg,webp,pdf,ai,psd|max:20480',
         ]);
 
         if ($request->hasFile('image')) {
@@ -107,7 +107,7 @@ class BlogController extends Controller
             'subject' => 'required',
             'title' => 'required|string|max:255',
             'description' => 'nullable|string',
-            'image' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:3080',
+            'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg,webp,pdf,ai,psd|max:20480',
         ]);
 
         $data = Blog::find($id);

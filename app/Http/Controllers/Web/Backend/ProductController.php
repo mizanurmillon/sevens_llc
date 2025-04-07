@@ -65,7 +65,7 @@ class ProductController extends Controller
             'title' => 'required|string|max:255',
             'description' => 'required',
             'category_id' => 'required|exists:categories,id',
-            'image' => 'required|image|mimes:jpeg,png,jpg,gif|max:3080',
+            'image' => 'required|image|mimes:jpeg,png,jpg,gif,svg,webp,pdf,ai,psd|max:20480',
         ]);
 
         if ($request->hasFile('image')) {
@@ -103,7 +103,7 @@ class ProductController extends Controller
             'title' => 'required|string|max:255',
             'description' => 'required',
             'category_id' => 'required|exists:categories,id',
-            'image' => 'image|mimes:jpeg,png,jpg,gif|max:3080',
+            'image' => 'image|mimes:jpeg,png,jpg,gif,svg,webp,pdf,ai,psd|max:20480',
         ]);
         
         $data = Product::find($id);

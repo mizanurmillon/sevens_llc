@@ -23,7 +23,7 @@ class CmsWhatWeOfferController extends Controller
         $request->validate([
             'title' => 'required|string|max:255',
             'sub_title' => 'nullable|string|max:255',
-            'image_url'  => 'nullable|image|mimes:png,jpg,jpeg,svg|max:2048',
+            'image_url'  => 'nullable|image|mimes:png,jpg,jpeg,svg|max:20480',
         ]);
 
         $what_we_offer = Cms::where('page_name', Page::ABOUT_US->value)->where('section_name', Section::CUSTOM_PACKAGE->value)->first();

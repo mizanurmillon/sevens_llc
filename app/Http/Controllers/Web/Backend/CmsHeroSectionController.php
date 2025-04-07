@@ -177,7 +177,7 @@ class CmsHeroSectionController extends Controller
         $request->validate([
             'title' => 'required|string|max:255',
             'description' => 'nullable|string',
-            'image_url'  => 'nullable|image|mimes:png,jpg,jpeg,svg|max:2048',
+            'image_url'  => 'nullable|image|mimes:png,jpg,jpeg,svg|max:20480',
         ]);
 
         $our_mission = Cms::where('page_name', Page::ABOUT_US->value)->where('section_name', Section::OUR_MISSION->value)->first();
@@ -228,7 +228,7 @@ class CmsHeroSectionController extends Controller
         $request->validate([
             'title' => 'required|string|max:255',
             'description' => 'nullable|string',
-            'image_url'  => 'nullable|image|mimes:png,jpg,jpeg,svg|max:2048',
+            'image_url'  => 'nullable|image|mimes:png,jpg,jpeg,svg|max:20480',
         ]);
 
         $our_vision = Cms::where('page_name', Page::ABOUT_US->value)->where('section_name', Section::OUR_VISION->value)->first();
@@ -269,39 +269,39 @@ class CmsHeroSectionController extends Controller
     }
 
 
-    public function weOffer()
-    {
-        $what_we_offer = Cms::where('page_name', Page::ABOUT_US->value)->where('section_name', Section::What_WE_Offer->value)->first();
-        return view('backend.layouts.cms.what-we-offer.index', compact('what_we_offer'));
-    }
+    // public function weOffer()
+    // {
+    //     $what_we_offer = Cms::where('page_name', Page::ABOUT_US->value)->where('section_name', Section::What_WE_Offer->value)->first();
+    //     return view('backend.layouts.cms.what-we-offer.index', compact('what_we_offer'));
+    // }
 
-    public function offerUpdate(Request $request)
-    {
-        $request->validate([
-            'title' => 'required|string|max:255',
-            'description' => 'nullable|string',
-        ]);
+    // public function offerUpdate(Request $request)
+    // {
+    //     $request->validate([
+    //         'title' => 'required|string|max:255',
+    //         'description' => 'nullable|string',
+    //     ]);
 
 
-        try {
-            CMS::updateOrCreate(
-                [
-                    'page_name' => Page::ABOUT_US->value,
-                    'section_name' => Section::What_WE_Offer->value,
-                ],
-                [
-                    'page_name' => Page::ABOUT_US->value,
-                    'section_name' => Section::What_WE_Offer->value,
-                    'title' => $request->title,
-                    'description' => $request->description,
-                ]
-            );
+    //     try {
+    //         CMS::updateOrCreate(
+    //             [
+    //                 'page_name' => Page::ABOUT_US->value,
+    //                 'section_name' => Section::What_WE_Offer->value,
+    //             ],
+    //             [
+    //                 'page_name' => Page::ABOUT_US->value,
+    //                 'section_name' => Section::What_WE_Offer->value,
+    //                 'title' => $request->title,
+    //                 'description' => $request->description,
+    //             ]
+    //         );
 
-            return redirect()->back()->with('t-success', 'Our Offer Page updated successfully.');
-        } catch (\Exception $e) {
-            return redirect()->back()->with('error', $e->getMessage());
-        }
-    }
+    //         return redirect()->back()->with('t-success', 'Our Offer Page updated successfully.');
+    //     } catch (\Exception $e) {
+    //         return redirect()->back()->with('error', $e->getMessage());
+    //     }
+    // }
 
 
 
@@ -318,7 +318,7 @@ class CmsHeroSectionController extends Controller
         $request->validate([
             'title' => 'required|string|max:255',
             'description' => 'required|string',
-            'image_url'  => 'nullable|image|mimes:png,jpg,jpeg,svg|max:2048',
+            'image_url'  => 'nullable|image|mimes:png,jpg,jpeg,svg|max:20480',
         ]);
 
         $why_choose_us = Cms::where('page_name', Page::HOME->value)->where('section_name', Section::WHY_CHOOSE_US->value)->first();
