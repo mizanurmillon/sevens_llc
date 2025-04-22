@@ -39,4 +39,9 @@ class Order extends Model
         return $this->hasOne(OrderInvoice::class);
     }
 
+    public function images()
+    {
+        return $this->hasMany(Image::class);
+    }
+
 }

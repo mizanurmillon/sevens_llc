@@ -25,14 +25,6 @@ class OrderController extends Controller
             }
             return DataTables::of($data)
                 ->addIndexColumn()
-                ->addColumn('image', function ($row) {
-                    $url = asset($row->image);
-                    if(empty($row->image)){
-                        $url = 'backend/images/placeholder/image_placeholder.png';
-                    }
-                    $image       = "<img src='$url' width='50' height='50'>";
-                    return $image;
-                })
                 ->addColumn('logo', function ($row) {
                     $url = asset($row->logo);
                     if(empty($row->logo)){
@@ -87,7 +79,7 @@ class OrderController extends Controller
                             </div>';
                     return $edit;
                 })
-                ->rawColumns(['status', 'action', 'image', 'logo', 'category_name', 'color_code', 'invoice_status'])
+                ->rawColumns(['status', 'action','logo', 'category_name', 'color_code', 'invoice_status'])
                 ->make(true);
         }
         return view('backend.layouts.order.index');
@@ -118,7 +110,7 @@ class OrderController extends Controller
 
     public function show($id)
     {
-        $order = Order::with('user', 'category')->findOrFail($id);
+        $order = Order::with('user', 'category','images')->findOrFail($id);
         // dd($order);
         return view('backend.layouts.order.show', compact('order'));
     }

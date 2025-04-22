@@ -21,7 +21,7 @@ class UserOrderController extends Controller
             return $this->error([], 'User Unauthorized', 404);
         }
 
-        $data = Order::with('category:id,name')->where('user_id', $user->id)->select('id', 'category_id', 'image', 'item_type')->get();
+        $data = Order::with('category:id,name','images')->where('user_id', $user->id)->select('id', 'category_id','item_type')->get();
 
         if ($data == null) {
             return $this->error([], 'No Order Found', 404);
@@ -38,7 +38,7 @@ class UserOrderController extends Controller
             return $this->error([], 'User Unauthorized', 404);
         }
 
-        $data = Order::with('category:id,name', 'order_invoice')->select('id', 'category_id', 'image', 'item_type', 'quantity')->where('user_id', $user->id)->get();
+        $data = Order::with('category:id,name', 'order_invoice', 'images')->select('id', 'category_id','item_type', 'quantity')->where('user_id', $user->id)->get();
 
         if ($data == null) {
             return $this->error([], 'No Order Found', 404);
@@ -55,8 +55,8 @@ class UserOrderController extends Controller
             return $this->error([], 'User Unauthorized', 404);
         }
 
-        $data = Order::with('category:id,name', 'order_invoice')
-            ->select('id', 'category_id', 'order_number', 'image', 'item_type', 'quantity', 'status', 'created_at')
+        $data = Order::with('category:id,name', 'order_invoice', 'images')
+            ->select('id', 'category_id', 'order_number','item_type', 'quantity', 'status', 'created_at')
             ->where('user_id', $user->id)
             ->where('id', $id)
             ->first();

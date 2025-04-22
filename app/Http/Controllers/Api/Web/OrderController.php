@@ -29,7 +29,6 @@ class OrderController extends Controller
             'company_name' => 'required|string|max:255',
             'design_options' => 'required|string|max:255',
             'design_details' => 'required|string',
-            'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:20480',
             'color_code' => 'required|string|max:255',
             'preferred_finish' => 'nullable|string|max:255',
             'logo_included' => 'nullable|boolean',
@@ -45,6 +44,8 @@ class OrderController extends Controller
             'quantity' => 'required|integer',
             'label' => 'nullable|boolean',
             'reoccurring' => 'nullable|boolean',
+            'images' => 'nullable|array',
+            'images.*' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:20480',
         ]);
 
         if ($validator->fails()) {
@@ -55,13 +56,6 @@ class OrderController extends Controller
 
         if (!$user) {
             return $this->error([], 'User Unauthorized', 404);
-        }
-
-        if ($request->hasFile('image')) {
-            $image = $request->file('image');
-            $imageName = uploadImage($image, 'order');
-        }else{
-            $imageName = null;
         }
 
         if ($request->hasFile('logo')) {
@@ -89,7 +83,6 @@ class OrderController extends Controller
             'company_name' => $request->company_name,
             'design_options' => $request->design_options,
             'design_details' => $request->design_details,
-            'image' => $imageName,
             'color_code' => $request->color_code,
             'preferred_finish' => $request->preferred_finish,
             'logo_included' => $request->logo_included,
@@ -107,9 +100,21 @@ class OrderController extends Controller
             'reoccurring' => $request->reoccurring,
         ]);
 
+        if ($request->hasFile('images')) {
+            foreach ($request->file('images') as $image) {
+                $imageName = uploadImage($image, 'order');
+                $order->images()->create([
+                    'images' => $imageName,
+                ]);
+            }
+        }
+
+
         if (!$order) {
             return $this->error([], 'Data Not Found', 404);
         }
+
+        $order->load('images');
 
         return $this->success($order, 'Order Placed Successfully', 200);
 

@@ -22,7 +22,6 @@ return new class extends Migration
             $table->string('company_name')->nullable();
             $table->enum('design_options', ['Have a Design', 'Need a Design']); // Replace with actual options
             $table->text('design_details')->nullable();
-            $table->string('image')->nullable();
             $table->string('color_code')->nullable();
             $table->string('preferred_finish')->nullable();
             $table->boolean('logo_included')->default(false);

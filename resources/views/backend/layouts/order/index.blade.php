@@ -50,7 +50,6 @@
                                         <th>Customer Name</th>
                                         <th>Invoice Status</th>
                                         <th>logo</th>
-                                        <th>Image</th>
                                         <th>Status</th>
                                         <th>Actions</th>
                                     </tr>
@@ -158,12 +157,6 @@
                         {
                             data: 'logo',
                             name: 'logo',
-                            orderable: false,
-                            searchable: false
-                        },
-                        {
-                            data: 'image',
-                            name: 'image',
                             orderable: false,
                             searchable: false
                         },

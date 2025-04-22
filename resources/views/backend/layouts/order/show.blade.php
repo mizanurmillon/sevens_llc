@@ -159,8 +159,11 @@
                             </span></p><br>
 
                         <p class="p-0 m-0">Design Image: <span class="text-muted">
-                                <img src="{{ asset($order->image ?? 'backend/images/placeholder/image_placeholder.png') }}"
-                                    alt="" style="width: 100px; height: 100px;">
+                                @foreach ($order->images as $image)
+                                    <a href="{{ asset($image->images) }}" target="_blank" download> <img
+                                            src="{{ asset($image->images ?? 'backend/images/placeholder/image_placeholder.png') }}"
+                                            alt="" style="width: 100px; height: 100px;"></a>
+                                @endforeach
                         </p>
                     </div>
                 </div>
