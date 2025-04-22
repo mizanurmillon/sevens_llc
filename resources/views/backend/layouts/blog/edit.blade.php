@@ -37,7 +37,8 @@
             <div class="col-lg-12">
                 <div class="card-style mb-4">
                     <div class="card card-body">
-                        <form method="POST" action="{{ route('admin.blogs.update', $data->id) }}" enctype="multipart/form-data">
+                        <form method="POST" action="{{ route('admin.blogs.update', $data->id) }}"
+                            enctype="multipart/form-data">
                             @csrf
                             <div class="input-style-1 mt-4">
                                 <label for="author_name">Author Name:</label>
@@ -75,8 +76,7 @@
 
                             <div class="input-style-1 mt-4">
                                 <label for="description">Description:</label>
-                                <textarea placeholder="Type here..." id="description" name="description"
-                                    class="form-control @error('description') is-invalid @enderror">
+                                <textarea id="description" name="description" class="form-control @error('description') is-invalid @enderror">
                                     {{ $data->description ?? old('description') }}
                                 </textarea>
                                 @error('description')
@@ -90,7 +90,8 @@
                                 <label for="image">Image:</label>
                                 <input type="file" id="image"
                                     class="form-control dropify @error('image') is-invalid @enderror" name="image"
-                                    value="{{ old('image') }}" accept="image/*" data-default-file="{{ asset( $data->image ?? 'backend/images/placeholder/image_placeholder.png') }}" />
+                                    value="{{ old('image') }}" accept="image/*"
+                                    data-default-file="{{ asset($data->image ?? 'backend/images/placeholder/image_placeholder.png') }}" />
                                 @error('image')
                                     <span class="invalid-feedback" role="alert">
                                         <strong>{{ $message }}</strong>
@@ -111,11 +112,5 @@
 @endsection
 
 @push('script')
-    <script>
-        ClassicEditor
-            .create(document.querySelector('#description'))
-            .catch(error => {
-                console.error(error);
-            });
-    </script>
+    
 @endpush

@@ -4,6 +4,8 @@
 <!--begin::Vendor Stylesheets(used for this page only)-->
 <link rel="stylesheet" type="text/css" href="{{ asset('backend/plugins/custom/leaflet/leaflet.bundle.css') }}" />
 <link rel="stylesheet" type="text/css" href="{{ asset('backend/plugins/custom/datatables/datatables.bundle.css') }}" />
+
+{{-- <link rel="stylesheet" href="//cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" /> --}}
 <!--end::Vendor Stylesheets-->
 
 {{-- main resourse start --}}
@@ -12,6 +14,10 @@
 <link rel="stylesheet" href="{{ asset('backend/css/bootstrap-icons.css') }}" />
 <link rel="stylesheet" href="{{ asset('backend/css/toastr.css') }}" />
 <link rel="stylesheet" href="{{ asset('backend/css/dropify.min.css') }}">
+{{-- <link rel="stylesheet" href="{{ asset('backend/summernote/summernote.min.css') }}"> --}}
+
+<link href="https://cdn.jsdelivr.net/npm/summernote@0.8.18/dist/summernote-lite.min.css" rel="stylesheet">
+
 {{-- main resourse end --}}
 
 <!--begin::Global Stylesheets Bundle(mandatory for all pages)-->

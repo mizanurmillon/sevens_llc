@@ -75,8 +75,7 @@
 
                             <div class="input-style-1 mt-4">
                                 <label for="description">Description:</label>
-                                <textarea placeholder="Type here..." id="description" name="description"
-                                    class="form-control @error('description') is-invalid @enderror">
+                                <textarea id="description" name="description" class="form-control @error('description') is-invalid @enderror">
                                     {{ old('description') }}
                                 </textarea>
                                 @error('description')
@@ -90,7 +89,8 @@
                                 <label for="image">Image:</label>
                                 <input type="file" id="image"
                                     class="form-control dropify @error('image') is-invalid @enderror" name="image"
-                                    value="{{ old('image') }}" accept="image/*" data-default-file="{{ asset('backend/images/placeholder/image_placeholder.png') }}" />
+                                    value="{{ old('image') }}" accept="image/*"
+                                    data-default-file="{{ asset('backend/images/placeholder/image_placeholder.png') }}" />
                                 @error('image')
                                     <span class="text-danger" role="alert">
                                         <strong>{{ $message }}</strong>
@@ -111,11 +111,20 @@
 @endsection
 
 @push('script')
-    <script>
-        ClassicEditor
-            .create(document.querySelector('#description'))
-            .catch(error => {
-                console.error(error);
-            });
-    </script>
+    {{-- <script>
+        $('#description').summernote({
+            placeholder: 'Enter your content here...',
+            tabsize: 2,
+            height: 200,
+            toolbar: [
+                ['style', ['style']],
+                ['font', ['bold', 'underline', 'clear']],
+                ['color', ['color']],
+                ['para', ['ul', 'ol', 'paragraph']],
+                ['table', ['table']],
+                ['insert', ['link', 'picture', 'video']],
+                ['view', ['fullscreen', 'codeview', 'help']]
+            ]
+        });
+    </script> --}}
 @endpush

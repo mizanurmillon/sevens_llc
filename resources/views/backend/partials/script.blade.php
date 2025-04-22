@@ -1,6 +1,7 @@
 <!--begin::Global Javascript Bundle(mandatory for all pages)-->
 <script src="{{ asset('backend/plugins/global/plugins.bundle.js') }}"></script>
 <script src="{{ asset('backend/js/scripts.bundle.js') }}"></script>
+{{-- <script type="text/javascript" src="cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script> --}}
 <!--end::Global Javascript Bundle-->
 
 <!--begin::Vendors Javascript(used for this page only)-->
@@ -33,8 +34,9 @@
 <script src="{{ asset('backend/js/sweetalert2@11.js') }}"></script>
 <script src="{{ asset('backend/js/toastr.min.js') }}"></script>
 <script src="{{ asset('backend/js/dropify.min.js') }}"></script>
-<script src="{{ asset('backend/js/ckeditor.js') }}"></script>
-{{-- Main-Resourse end --}}
+{{-- <script src="{{ asset('backend/js/ckeditor.js') }}"></script> --}}
+{{-- <script src="{{ asset('backend/summernote/summernote.min.js') }}"></script> --}}
+<script src="https://cdn.jsdelivr.net/npm/summernote@0.8.18/dist/summernote-lite.min.js"></script>
 
 
 {{-- toastr start --}}
@@ -133,5 +135,23 @@
     });
 </script>
 {{-- dropify end --}}
+
+
+<script>
+    $('#description').summernote({
+        placeholder: 'Enter your content here...',
+        tabsize: 2,
+        height: 200,
+        toolbar: [
+            ['style', ['style']],
+            ['font', ['bold', 'underline', 'clear']],
+            ['color', ['color']],
+            ['para', ['ul', 'ol', 'paragraph']],
+            ['table', ['table']],
+            ['insert', ['link', 'picture', 'video']],
+            ['view', ['fullscreen', 'codeview', 'help']]
+        ]
+    });
+</script>
 
 @stack('script')
