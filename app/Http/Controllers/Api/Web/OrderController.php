@@ -45,7 +45,7 @@ class OrderController extends Controller
             'label' => 'nullable|boolean',
             'reoccurring' => 'nullable|boolean',
             'images' => 'nullable|array',
-            'images.*' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg,pdf,ai,psd|max:20480',
+            'images.*' => 'nullable|mimes:jpeg,png,jpg,gif,svg,pdf,ai,psd|max:20480',
         ]);
 
         if ($validator->fails()) {
