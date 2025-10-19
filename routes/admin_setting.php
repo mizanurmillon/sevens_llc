@@ -47,3 +47,5 @@ Route::controller(DynamicPageController::class)->group(function () {
     Route::get('/dynamic-page/status/{id}', 'status')->name('dynamic_page.status');
     Route::delete('/dynamic-page/destroy/{id}', 'destroy')->name('dynamic_page.destroy');
 });
+
+
